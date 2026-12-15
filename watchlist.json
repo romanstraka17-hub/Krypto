@@ -1,5 +1,11 @@
 {
   "currency": "czk",
   "days": 30,
-  "coins": ["bitcoin", "ethereum", "solana", "ripple"]
+  "coins": [
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "ripple",
+    "polygon-ecosystem-token"
+  ]
 }
