@@ -18,5 +18,17 @@
   "polygon-ecosystem-token|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-15T12:01:44.600Z"
+  },
+  "AAPL|stock|90": {
+    "verdict": "PRODAT",
+    "since": "2026-12-15T14:31:45.616Z"
+  },
+  "NVDA|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:31:45.618Z"
+  },
+  "CEZ.PR|stock|90": {
+    "verdict": "PRODAT",
+    "since": "2026-12-15T14:31:45.619Z"
   }
 }
