@@ -58,7 +58,8 @@
     "RTX",
     "SAF.PA",
     "KOG.OL",
-    "LLY"
+    "LLY",
+    "PLTR"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -93,6 +94,8 @@
     "RTX",
     "SAF.PA",
     "KOG.OL",
-    "LLY"
+    "LLY",
+    "MSFT",
+    "PLTR"
   ]
 }
