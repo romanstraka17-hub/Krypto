@@ -37,6 +37,7 @@ const num = (v, cur) => new Intl.NumberFormat('cs-CZ', { style: 'currency', curr
   maximumFractionDigits: v >= 100 ? 0 : v >= 1 ? 2 : 6 }).format(v);
 
 (async () => {
+  if (!TOPIC) { console.log('Chybí tajný údaj NTFY_TOPIC – hlídač čeká, nic neukládám.'); return; }
   const cfg = readJson('watchlist.json', {});
   const cur = String(cfg.currency || 'czk').toLowerCase();
   const days = TF[cfg.days] ? cfg.days : 30;
