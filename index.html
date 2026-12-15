@@ -212,11 +212,26 @@ const money=(v,compact)=>v==null?'–':new Intl.NumberFormat('cs-CZ',{style:'cur
 const pct=v=>v==null?'<span>–</span>':`<span class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(2).replace('.',',')} %</span>`;
 const byId=id=>S.coins.find(c=>c.id===id);
 
-async function get(path){
-  const r=await fetch(API+path,{headers:{accept:'application/json'}});
-  if(r.status===429)throw new Error('Příliš mnoho požadavků na CoinGecko, zkuste to za chvíli.');
-  if(!r.ok)throw new Error('API odpovědělo chybou '+r.status);
-  return r.json();
+// Všechny dotazy jdou za sebou s odstupem (bezplatné CoinGecko má nízký limit).
+// Při překročení limitu Safari hlásí jen „Load failed“, proto se dotaz zopakuje.
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+let apiQ=Promise.resolve(),apiLast=0;
+function get(path){
+  const run=apiQ.then(async()=>{
+    for(let a=0;;a++){
+      const w=apiLast+2500-Date.now();if(w>0)await pause(w);
+      apiLast=Date.now();
+      let r;
+      try{r=await fetch(API+path,{headers:{accept:'application/json'}})}catch{r=null}
+      if(r&&r.ok)return r.json();
+      if(r&&r.status!==429&&r.status<500)throw new Error('API odpovědělo chybou '+r.status);
+      if(a>=3)throw new Error('CoinGecko teď nestíhá, zkusím to znovu za chvíli');
+      $('status').textContent='CoinGecko je přetížené, čekám…';
+      await pause([8e3,15e3,30e3][a]);
+    }
+  });
+  apiQ=run.catch(()=>{});
+  return run;
 }
 
 function spark(arr){
@@ -484,8 +499,8 @@ async function loadSignals(force){
       if(cs.length>=10)setSig(id,key,analyze(cs));else S.sig[id]={key,err:'málo dat'}}
     catch(e){S.sig[id]={key,err:e.message}}
     renderSignals();renderRows();
-    await new Promise(r=>setTimeout(r,2500));
   }
+  if(run===sigRun&&S.favs.some(id=>S.sig[id]?.err)){clearTimeout(loadSignals.retry);loadSignals.retry=setTimeout(loadSignals,90000)}
 }
 /* ---------- Upozornění na změnu signálu ---------- */
 S.last=load('ks.lastSig',{});S.alerts=load('ks.alerts',[]);S.unread=load('ks.unread',0);
