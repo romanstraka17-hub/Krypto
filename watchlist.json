@@ -42,7 +42,9 @@
     "7974.T",
     "SPCX",
     "LMT",
-    "PYPL"
+    "PYPL",
+    "VUAA.DE",
+    "SXRV.DE"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -60,6 +62,8 @@
     "7974.T",
     "SPCX",
     "LMT",
-    "PYPL"
+    "PYPL",
+    "VUAA.DE",
+    "SXRV.DE"
   ]
 }
