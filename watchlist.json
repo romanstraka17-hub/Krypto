@@ -34,7 +34,8 @@
     "MONET.PR",
     "ERBAG.PR",
     "ANT",
-    "SONY"
+    "SONY",
+    "TTWO"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -44,6 +45,7 @@
     "TSLA",
     "AMD",
     "ANT",
-    "SONY"
+    "SONY",
+    "TTWO"
   ]
 }
