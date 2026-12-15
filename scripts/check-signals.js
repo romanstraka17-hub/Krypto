@@ -38,6 +38,11 @@ const num = (v, cur) => new Intl.NumberFormat('cs-CZ', { style: 'currency', curr
 
 (async () => {
   if (!TOPIC) { console.log('Chybí tajný údaj NTFY_TOPIC – hlídač čeká, nic neukládám.'); return; }
+  if (process.env.NTFY_TEST === 'true') {
+    await notify('Test: Krypto sledovač', 'Upozornění fungují. Takhle vám přijde zpráva, když se signál oblíbené mince změní.', ['white_check_mark'], 4);
+    console.log('Testovací upozornění odesláno.');
+    return;
+  }
   const cfg = readJson('watchlist.json', {});
   const cur = String(cfg.currency || 'czk').toLowerCase();
   const days = TF[cfg.days] ? cfg.days : 30;

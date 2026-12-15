@@ -3,7 +3,12 @@ name: Hlídání signálů
 on:
   schedule:
     - cron: "7,37 * * * *"   # každých 30 minut (čas UTC)
-  workflow_dispatch: {}        # ruční spuštění z karty Actions
+  workflow_dispatch:           # ruční spuštění z karty Actions
+    inputs:
+      test:
+        description: "Jen poslat testovací upozornění"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
       - name: Spočítat signály a poslat upozornění
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TEST: ${{ inputs.test }}
         run: node scripts/check-signals.js
       - name: Uložit stav
         run: |
