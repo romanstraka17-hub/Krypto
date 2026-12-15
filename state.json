@@ -30,5 +30,41 @@
   "CEZ.PR|stock|90": {
     "verdict": "PRODAT",
     "since": "2026-12-15T14:31:45.619Z"
+  },
+  "TSLA|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.953Z"
+  },
+  "AMD|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.954Z"
+  },
+  "ANT|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.954Z"
+  },
+  "SONY|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.955Z"
+  },
+  "TTWO|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.955Z"
+  },
+  "CRSR|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.956Z"
+  },
+  "0700.HK|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.957Z"
+  },
+  "9697.T|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:44:14.958Z"
+  },
+  "7974.T|stock|90": {
+    "verdict": "PRODAT",
+    "since": "2026-12-15T14:44:14.959Z"
   }
 }
