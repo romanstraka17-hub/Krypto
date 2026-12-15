@@ -32,13 +32,18 @@
     "CEZ.PR",
     "KOMB.PR",
     "MONET.PR",
-    "ERBAG.PR"
+    "ERBAG.PR",
+    "ANT",
+    "SONY"
   ],
   "stockDays": 90,
   "stockFavs": [
     "AAPL",
     "NVDA",
     "CEZ.PR",
-    "TSLA"
+    "TSLA",
+    "AMD",
+    "ANT",
+    "SONY"
   ]
 }

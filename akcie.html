@@ -451,7 +451,7 @@ function renderOutlook(){
   const ts=same.map(a=>a.tgt).sort((a,b)=>a-b),m=ts.length>>1;
   const cons=ts.length?(ts.length%2?ts[m]:(ts[m-1]+ts[m])/2):null;
   if(!st){
-    $('o-sum').textContent=yr?.err||'Počítám výhled z historie…';
+    $('o-sum').textContent=yr?.err||(yr?.prices?'Na výhled je málo historie, model potřebuje aspoň 40 dní obchodování.':'Počítám výhled z historie…');
     $('o-bands').innerHTML=$('o-ind').innerHTML='';drawOutlook(null,ans);renderAn(c,ans,null);return}
   const h=S.hz,P=st.P,med=st.q(h,0),lo50=st.q(h,-.674),hi50=st.q(h,.674),lo90=st.q(h,-1.645),hi90=st.q(h,1.645);
   const up=st.pAbove(h,P);
