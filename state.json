@@ -66,5 +66,17 @@
   "7974.T|stock|90": {
     "verdict": "PRODAT",
     "since": "2026-12-15T14:44:14.959Z"
+  },
+  "SPCX|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:47:26.726Z"
+  },
+  "LMT|stock|90": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T14:47:26.727Z"
+  },
+  "PYPL|stock|90": {
+    "verdict": "PRODAT",
+    "since": "2026-12-15T14:47:26.728Z"
   }
 }
