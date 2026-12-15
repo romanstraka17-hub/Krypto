@@ -1,5 +1,5 @@
 {
   "currency": "czk",
   "days": 30,
-  "coins": ["bitcoin", "ethereum"]
+  "coins": ["bitcoin", "ethereum", "solana", "ripple"]
 }
