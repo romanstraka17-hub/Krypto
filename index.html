@@ -94,6 +94,7 @@ h3{font:600 16px "Inter Tight",Inter,sans-serif;margin:16px 0 8px}
 #toast small{color:#c7cdd2}
 .srv{margin:12px 0 4px}.srv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .srv pre{background:light-dark(#eef1f3,#272c31);padding:10px;border-radius:8px;font-size:13px;margin:8px 0 0}
+#bk-code{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:8px;font-size:16px}
 footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 footer a{color:inherit}
 </style>
@@ -190,6 +191,13 @@ footer a{color:inherit}
         <input id="pf-amt" type="number" step="any" min="0" placeholder="Množství" aria-label="Množství">
         <button class="pri" type="submit">Přidat</button>
       </form>
+      <details class="srv" id="bk">
+        <summary>Záloha a přenos do jiného zařízení</summary>
+        <p class="note">Data jsou uložená jen v tomto zařízení. Zkopírujte kód zálohy a vložte ho na iPadu, iPhonu nebo po přeinstalaci. Kód obsahuje oblíbené, portfolio a cíle analytiků.</p>
+        <div class="al-bar"><button type="button" id="bk-copy">Zkopírovat kód zálohy</button><span id="bk-msg" class="note" style="margin:0"></span></div>
+        <textarea id="bk-code" rows="3" aria-label="Kód zálohy" placeholder="Sem vložte kód zálohy z jiného zařízení"></textarea>
+        <div class="al-bar"><button type="button" class="pri" id="bk-load">Obnovit ze zálohy</button></div>
+      </details>
     </section>
   </div>
 </main>
@@ -203,6 +211,7 @@ const API='https://api.coingecko.com/api/v3';
 const RANGES=[[1,'24 h'],[7,'7 d'],[30,'30 d'],[90,'90 d'],[365,'1 rok']];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const hadFavs=(()=>{try{return localStorage.getItem('ks.favs')!==null}catch{return false}})();
 const S={cur:load('ks.cur','czk'),favs:load('ks.favs',['bitcoin','ethereum']),pf:load('ks.pf',{}),
   tab:'all',q:'',coins:[],sel:load('ks.sel','bitcoin'),range:load('ks.range',7),hist:null};
 const $=id=>document.getElementById(id);
@@ -616,7 +625,30 @@ $('pf-form').addEventListener('submit',e=>{e.preventDefault();const id=$('pf-coi
 $('pf-list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];save('ks.pf',S.pf);renderPf()}});
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 
-loadMarket().then(()=>{loadHist();loadYear();loadOhlc();setTimeout(loadSignals,3000)});
+/* ---------- Záloha / obnovení ---------- */
+const bkData=()=>({v:1,favs:S.favs,pf:S.pf,an:S.an,cur:S.cur,cr:S.cr});
+const enc=o=>'KS1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>{t=String(t).trim().replace(/\s+/g,'');if(!t.startsWith('KS1-'))throw 0;return JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))))};
+$('bk-copy').addEventListener('click',async()=>{const code=enc(bkData());$('bk-code').value=code;
+  try{await navigator.clipboard.writeText(code);$('bk-msg').textContent='Zkopírováno. Vložte ho třeba do Poznámek nebo pošlete přes AirDrop.'}
+  catch{$('bk-msg').textContent='Kód je v poli níže, označte ho a zkopírujte.'}});
+$('bk-load').addEventListener('click',()=>{
+  let d;try{d=dec($('bk-code').value)}catch{$('bk-msg').textContent='Tohle není platný kód zálohy (začíná KS1-).';return}
+  if(Array.isArray(d.favs))S.favs=d.favs.map(String);
+  if(d.pf&&typeof d.pf==='object')S.pf=Object.fromEntries(Object.entries(d.pf).filter(([,v])=>+v>0).map(([k,v])=>[String(k),+v]));
+  if(d.an&&typeof d.an==='object')S.an=d.an;
+  save('ks.favs',S.favs);save('ks.pf',S.pf);save('ks.an',S.an);
+  $('bk-code').value='';const n=Object.keys(S.pf).length;$('bk-msg').textContent=`Obnoveno: oblíbené (${S.favs.length}) a portfolio (${n} ${n===1?'položka':n>=2&&n<=4?'položky':'položek'}).`;
+  renderRows();renderPf();renderOutlook();loadSignals()});
+
+// Zařízení bez uložených oblíbených převezme mince, které hlídá server.
+async function favsFromWatchlist(){
+  if(hadFavs||!location.protocol.startsWith('http'))return;
+  try{const w=await (await fetch('watchlist.json',{cache:'no-store'})).json();
+    if(Array.isArray(w.coins)&&w.coins.length){S.favs=w.coins.map(String);save('ks.favs',S.favs);renderRows();renderSignals()}}catch{}
+}
+
+favsFromWatchlist().finally(()=>loadMarket().then(()=>{loadHist();loadYear();loadOhlc();setTimeout(loadSignals,3000)}));
 setInterval(loadMarket,60000);
 setInterval(()=>{loadOhlc();loadSignals()},300000);
 }
