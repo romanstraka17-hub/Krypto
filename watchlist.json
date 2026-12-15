@@ -44,7 +44,19 @@
     "LMT",
     "PYPL",
     "VUAA.DE",
-    "SXRV.DE"
+    "SXRV.DE",
+    "SXR8.DE",
+    "AXP",
+    "BAC",
+    "CVX",
+    "MCO",
+    "AIR.PA",
+    "BA.L",
+    "RR.L",
+    "BA",
+    "GE",
+    "RTX",
+    "SAF.PA"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -64,6 +76,19 @@
     "LMT",
     "PYPL",
     "VUAA.DE",
-    "SXRV.DE"
+    "SXRV.DE",
+    "SXR8.DE",
+    "AXP",
+    "BAC",
+    "KO",
+    "CVX",
+    "MCO",
+    "AIR.PA",
+    "BA.L",
+    "RR.L",
+    "BA",
+    "GE",
+    "RTX",
+    "SAF.PA"
   ]
 }
