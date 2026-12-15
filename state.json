@@ -14,5 +14,9 @@
   "ripple|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-15T11:59:31.071Z"
+  },
+  "polygon-ecosystem-token|czk|30": {
+    "verdict": "DRŽET",
+    "since": "2026-12-15T12:01:44.600Z"
   }
 }
