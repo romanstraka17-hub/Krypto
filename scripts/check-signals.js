@@ -11,6 +11,11 @@ const NTFY = process.env.NTFY_SERVER || 'https://ntfy.sh';
 const [owner, repo] = (process.env.GITHUB_REPOSITORY || '/').split('/');
 const APP_URL = owner ? `https://${owner.toLowerCase()}.github.io/${repo}/` : '';
 const TF = { 1: '1 den (30 min)', 7: '7 dní (4 h)', 30: '30 dní (4 h)', 90: '90 dní (4 dny)', 365: '1 rok (4 dny)' };
+// Akcie: svíčky připravil scripts/fetch-stocks.js do složky STOCK_DATA (výchozí _data).
+const STOCK_DATA = path.resolve(ROOT, process.env.STOCK_DATA || '_data');
+const STF = { 5: ['d5', 0, '5 dní (15 min)'], 30: ['m1', 0, '1 měsíc (1 h)'], 90: ['y1', 63, '3 měsíce (1 den)'],
+  365: ['y1', 0, '1 rok (1 den)'], 730: ['w2', 0, '2 roky (1 týden)'] };
+const fileOf = s => String(s).replace(/[^A-Za-z0-9.-]/g, '_');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch { return d; } };
@@ -44,9 +49,11 @@ const num = (v, cur) => new Intl.NumberFormat('cs-CZ', { style: 'currency', curr
   const coins = [...new Set((cfg.coins || []).map(String))].slice(0, 25);
   const state = readJson('state.json', {});
   const firstRun = Object.keys(state).length === 0;
-  if (!coins.length) { console.log('watchlist.json nemá žádné mince'); return; }
+  const stockFavs = [...new Set((cfg.stockFavs || []).map(s => String(s).toUpperCase()))].slice(0, 30);
+  const sDays = STF[cfg.stockDays] ? cfg.stockDays : 90;
+  if (!coins.length && !stockFavs.length) { console.log('watchlist.json nemá žádné mince ani akcie'); return; }
 
-  const market = await get(`${API}/coins/markets?vs_currency=${cur}&ids=${coins.map(encodeURIComponent).join(',')}`);
+  const market = !coins.length ? [] : await get(`${API}/coins/markets?vs_currency=${cur}&ids=${coins.map(encodeURIComponent).join(',')}`);
   const info = Object.fromEntries(market.map(m => [m.id, m]));
   const changes = [];
 
@@ -65,16 +72,40 @@ const num = (v, cur) => new Intl.NumberFormat('cs-CZ', { style: 'currency', curr
     await sleep(3000);
   }
 
-  for (const { id, prev, now, A, top } of changes) {
-    const m = info[id], name = m?.name || id;
-    const price = m ? ` · cena ${num(m.current_price, cur)}` : '';
+  // Signály oblíbených akcií (měna nehraje roli, signál nezávisí na měřítku ceny).
+  const sInfo = {};
+  for (const sym of stockFavs) {
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join(STOCK_DATA, 's', fileOf(sym) + '.json'), 'utf8'));
+      const [k, n] = STF[sDays];
+      let cs = (d[k] || []).map(([t, o, h, l, c]) => ({ t: t * 1000, o, h, l, c }));
+      if (n) cs = cs.slice(-n);
+      const last = d.d5?.at(-1) || d.y1?.at(-1);
+      sInfo[sym] = { name: sym, price: last ? last[4] : null, cur: d.cur };
+      if (cs.length < 10) { console.log(`${sym}: málo dat`); continue; }
+      const A = KS.analyze(cs), now = A.verdict[0], key = `${sym}|stock|${sDays}`;
+      const prev = state[key]?.verdict;
+      const top = A.why.slice().sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]))[0];
+      console.log(`${sym}: ${prev || '–'} -> ${now} (skóre ${A.score.toFixed(1)})`);
+      if (prev && prev !== now) changes.push({ id: sym, prev, now, A, top, stock: true });
+      if (prev !== now) state[key] = { verdict: now, since: new Date().toISOString() };
+    } catch (e) { console.error(`${sym}: ${e.code === 'ENOENT' ? 'chybí data akcie' : e.message}`); }
+  }
+  try {
+    const sum = JSON.parse(fs.readFileSync(path.join(STOCK_DATA, 'stocks.json'), 'utf8'));
+    for (const x of sum.stocks || []) if (sInfo[x.s]) Object.assign(sInfo[x.s], { name: x.n, price: x.p, cur: x.cur });
+  } catch {}
+
+  for (const { id, prev, now, A, top, stock } of changes) {
+    const m = stock ? null : info[id], si = stock ? sInfo[id] : null, name = si?.name || m?.name || id;
+    const price = m ? ` · cena ${num(m.current_price, cur)}` : si?.price ? ` · cena ${num(si.price, si.cur)}` : '';
     const sc = `${A.score >= 0 ? '+' : ''}${A.score.toFixed(1).replace('.', ',')}`;
     await notify(`${name}: ${prev} → ${now}`,
-      `Skóre ${sc}${price}\n${top ? top[1] + ' · ' + top[2] : ''}\nSvíčky ${TF[days]}. Není to investiční doporučení.`,
+      `Skóre ${sc}${price}\n${top ? top[1] + ' · ' + top[2] : ''}\nSvíčky ${stock ? STF[sDays][2] : TF[days]}. Není to investiční doporučení.`,
       [now === 'KOUPIT' ? 'green_circle' : now === 'PRODAT' ? 'red_circle' : 'white_circle'], now === 'DRŽET' ? 3 : 4);
   }
   if (firstRun) await notify('Hlídání signálů spuštěno',
-    `Sleduji: ${coins.map(id => info[id]?.name || id).join(', ')}. Ozvu se, když se signál změní.`, ['bell'], 3);
+    `Sleduji: ${[...coins.map(id => info[id]?.name || id), ...stockFavs.map(s => sInfo[s]?.name || s)].join(', ')}. Ozvu se, když se signál změní.`, ['bell'], 3);
 
   fs.writeFileSync(path.join(ROOT, 'state.json'), JSON.stringify(state, null, 2) + '\n');
 })().catch(e => { console.error(e); process.exit(1); });

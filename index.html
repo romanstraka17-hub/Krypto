@@ -94,14 +94,20 @@ h3{font:600 16px "Inter Tight",Inter,sans-serif;margin:16px 0 8px}
 #toast small{color:#c7cdd2}
 .srv{margin:12px 0 4px}.srv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .srv pre{background:light-dark(#eef1f3,#272c31);padding:10px;border-radius:8px;font-size:13px;margin:8px 0 0}
+header .mk{margin:0}header .mk button{background:transparent;border-color:#3a4147}header .mk button[aria-pressed=true]{background:#fff;color:#0b0d0f;border-color:#fff}
+.addst{margin-top:8px}
 footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header>
-  <h1>Krypto sledovač</h1>
+  <h1 id="ttl">Krypto sledovač</h1>
   <div class="ctl">
+    <div class="tabs bar mk" role="group" aria-label="Trh">
+      <button id="m-crypto" type="button" aria-pressed="true">Krypto</button>
+      <button id="m-st" type="button" aria-pressed="false">Akcie</button>
+    </div>
     <label for="cur" style="font-size:14px">Měna</label>
     <select id="cur"><option value="czk">CZK</option><option value="usd">USD</option><option value="eur">EUR</option></select>
     <button id="refresh" type="button">Obnovit</button>
@@ -121,7 +127,7 @@ footer a{color:inherit}
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th></th><th>Mince</th><th>Cena</th><th class="h1c">1 h</th><th>24 h</th><th class="h7c">7 d</th><th class="mcap">Tržní kap.</th><th class="spk">7 dní</th></tr></thead>
+        <thead id="thead"></thead>
         <tbody id="rows"><tr><td colspan="8" class="empty">Načítám trh…</td></tr></tbody>
       </table>
     </div>
@@ -134,7 +140,7 @@ footer a{color:inherit}
     </div>
     <div id="al-box"></div>
     <details class="srv"><summary>Upozornění i při zavřené aplikaci</summary>
-      <p class="note">Hlídač na GitHubu kontroluje signály každých 30 minut a posílá upozornění do aplikace ntfy. Sleduje mince ze souboru <code>watchlist.json</code>. Po změně oblíbených zkopírujte seznam a vložte ho do toho souboru na GitHubu (nebo o to požádejte Clauda).</p>
+      <p class="note">Hlídač na GitHubu kontroluje signály každých 30 minut a posílá upozornění do aplikace ntfy. Sleduje oblíbené mince i akcie ze souboru <code>watchlist.json</code>; ze stejného souboru bere i seznam akcií, které aplikace zobrazuje. Po změně oblíbených zkopírujte seznam a vložte ho do toho souboru na GitHubu (nebo o to požádejte Clauda).</p>
       <div class="al-bar"><button type="button" id="wl-copy">Kopírovat seznam pro hlídač</button><span id="wl-msg" class="note" style="margin:0"></span></div>
       <pre id="wl-json"></pre>
     </details>
@@ -170,12 +176,12 @@ footer a{color:inherit}
       <input id="an-url" type="url" placeholder="Odkaz na zdroj (nepovinné)" aria-label="Odkaz na zdroj">
       <button class="pri" type="submit">Přidat cíl</button>
     </form>
-    <p class="note">Výhled je statistický odhad z minulého vývoje (lognormální model z denních výnosů za 365 dní), ne investiční doporučení. Kryptoměny se mohou pohnout mimo všechna pásma. Cíle analytiků zadáváte vy, protože veřejné API je neposkytuje; uloží se jen v tomto prohlížeči a ukládají se v měně, ve které je zadáte.</p>
+    <p class="note">Výhled je statistický odhad z minulého vývoje (lognormální model z denních výnosů za poslední rok), ne investiční doporučení. Cena se může pohnout mimo všechna pásma. Cíle analytiků zadáváte vy, protože veřejné API je neposkytuje; uloží se jen v tomto prohlížeči a ukládají se v měně, ve které je zadáte.</p>
   </section>
   </div>
   <div class="side">
     <section id="detail">
-      <div id="d-head" class="empty">Vyberte minci v tabulce.</div>
+      <div id="d-head" class="empty">Vyberte položku v tabulce.</div>
       <div class="tabs bar" id="ranges"></div>
       <svg id="chart" role="img" aria-label="Graf ceny"></svg>
       <div class="kv" id="d-kv"></div>
@@ -186,25 +192,42 @@ footer a{color:inherit}
       <div id="pf-chg" style="font-size:14px"></div>
       <div id="pf-list"></div>
       <form class="add" id="pf-form">
-        <select id="pf-coin" aria-label="Mince"></select>
+        <select id="pf-coin" aria-label="Položka"></select>
         <input id="pf-amt" type="number" step="any" min="0" placeholder="Množství" aria-label="Množství">
         <button class="pri" type="submit">Přidat</button>
       </form>
     </section>
   </div>
 </main>
-<footer>Data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · obnova každou minutu · oblíbené a portfolio se ukládají jen v tomto prohlížeči</footer>
+<footer id="foot"></footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="signals.js"></script>
 <script>
 {
 const API='https://api.coingecko.com/api/v3';
-const RANGES=[[1,'24 h'],[7,'7 d'],[30,'30 d'],[90,'90 d'],[365,'1 rok']];
+// Rozsahy grafu a časové rámce svíček pro kryptoměny a pro akcie.
+const RANGES_C=[[1,'24 h'],[7,'7 d'],[30,'30 d'],[90,'90 d'],[365,'1 rok']];
+const RANGES_S=[[1,'1 den'],[5,'5 dní'],[30,'1 měsíc'],[180,'6 měsíců'],[365,'1 rok']];
+const CR_C=[[1,'1 den',' (30 min)'],[7,'7 dní',' (4 h)'],[30,'30 dní',' (4 h)'],[90,'90 dní',' (4 dny)'],[365,'1 rok',' (4 dny)']];
+const CR_S=[[5,'5 dní',' (15 min)'],[30,'1 měsíc',' (1 h)'],[90,'3 měsíce',' (1 den)'],[365,'1 rok',' (1 den)'],[730,'2 roky',' (1 týden)']];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const S={cur:load('ks.cur','czk'),favs:load('ks.favs',['bitcoin','ethereum']),pf:load('ks.pf',{}),
-  tab:'all',q:'',coins:[],sel:load('ks.sel','bitcoin'),range:load('ks.range',7),hist:null};
+const S={cur:load('ks.cur','czk'),mk:load('ks.mk','crypto')==='st'?'st':'crypto',tab:'all',q:'',coins:[],hist:null};
+const ST=()=>S.mk==='st';
+const RANGES=()=>ST()?RANGES_S:RANGES_C,CRS=()=>ST()?CR_S:CR_C;
+// Oblíbené, portfolio, výběr a rozsahy má každý trh zvlášť (akcie pod klíči ks.st.*).
+const K=k=>(ST()?'ks.st.':'ks.')+k;
+const DEF={crypto:{favs:['bitcoin','ethereum'],sel:'bitcoin',range:7,cr:30},st:{favs:['AAPL','NVDA','CEZ.PR'],sel:'AAPL',range:30,cr:90}};
+function modeState(){
+  const d=DEF[S.mk];
+  S.favs=load(K('favs'),d.favs);S.pf=load(K('pf'),{});S.sel=load(K('sel'),d.sel);S.range=load(K('range'),d.range);S.cr=load(K('cr'),d.cr);
+  if(!RANGES().some(r=>r[0]===S.range))S.range=d.range;
+  if(!CRS().some(r=>r[0]===S.cr))S.cr=d.cr;
+  S.hist=null;S.yr=null;S.ohlc=null;S.coins=[];
+}
+modeState();
+const timeFmt=span=>span<=1.6*864e5?{hour:'2-digit',minute:'2-digit'}:span<=8*864e5?{weekday:'short',day:'numeric',hour:'2-digit'}:{day:'numeric',month:'numeric'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,compact)=>v==null?'–':new Intl.NumberFormat('cs-CZ',{style:'currency',currency:S.cur.toUpperCase(),
@@ -234,6 +257,58 @@ function get(path){
   return run;
 }
 
+/* ---------- Akcie: data připravuje hlídač na GitHubu do větve „data“ ---------- */
+const DATA=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i),r=location.pathname.split('/')[1];
+  return `https://raw.githubusercontent.com/${m?m[1]:'romanstraka17-hub'}/${m&&r?r:'Krypto'}/data/`})();
+const fileOf=s=>String(s).replace(/[^A-Za-z0-9.-]/g,'_');
+let stSum=null;const stSer={};
+async function getJson(u){
+  for(let a=0;;a++){
+    let r;try{r=await fetch(u,{cache:'no-cache'})}catch{r=null}
+    if(r&&r.ok)return r.json();
+    if(r&&r.status===404)throw new Error('Data akcií zatím nejsou připravená. Hlídač na GitHubu je stáhne při nejbližším běhu (každých 30 minut).');
+    if(a>=2)throw new Error('Data akcií se nepodařilo načíst, zkusím to znovu za chvíli');
+    await pause(3000*(a+1));
+  }
+}
+// Přepočet z měny kotace (USD, EUR, CZK…) do zvolené měny aktuálním kurzem.
+const fxk=(from,to)=>{const fx=stSum?.fx||{},a=fx[from],b=fx[String(to).toUpperCase()];return a&&b?a/b:1};
+async function stLoadSum(){stSum=await getJson(DATA+'stocks.json');return stSum}
+async function stMarket(cur){
+  await stLoadSum();
+  return stSum.stocks.map(x=>{const f=fxk(x.cur,cur),F=v=>v==null?null:v*f;
+    return {id:x.s,symbol:x.s,name:x.n,stock:x,current_price:F(x.p),price_change_percentage_1h_in_currency:x.c1h,
+      price_change_percentage_24h_in_currency:x.c24h,price_change_percentage_7d_in_currency:x.c7d,high_24h:F(x.hi),low_24h:F(x.lo),
+      ath:F(x.h52),atl:F(x.l52),ath_change_percentage:x.h52?(x.p/x.h52-1)*100:null,sparkline_in_7d:{price:(x.sp||[]).map(F)}}});
+}
+async function stSeries(id){
+  const c=stSer[id];if(c&&Date.now()-c.at<3e5)return c.d;
+  const d=await getJson(DATA+'s/'+fileOf(id)+'.json');stSer[id]={at:Date.now(),d};return d;
+}
+function stCandles(d,k,cur){const f=fxk(d.cur,cur);return (d[k]||[]).map(([t,o,h,l,c])=>({t:t*1e3,o:o*f,h:h*f,l:l*f,c:c*f}))}
+const STCR={5:['d5'],30:['m1'],90:['y1',63],365:['y1'],730:['w2']};
+const STR={1:['d5','day'],5:['d5'],30:['m1'],180:['y1',126],365:['y1']};
+async function stOhlc(id,cur,d){const [k,n]=STCR[d]||STCR[90],cs=stCandles(await stSeries(id),k,cur);return n?cs.slice(-n):cs}
+async function stHist(id,cur,r){
+  const [k,n]=STR[r]||STR[30];let cs=stCandles(await stSeries(id),k,cur);
+  if(n==='day'){let i=cs.length-1;while(i>0&&cs[i].t-cs[i-1].t<3*36e5)i--;cs=cs.slice(Math.max(0,i-1))}
+  else if(n)cs=cs.slice(-n);
+  return cs.map(x=>[x.t,x.c]);
+}
+
+// Jednotné načítání pro oba trhy: kryptoměny z CoinGecko, akcie z připravených souborů.
+async function marketOf(cur){return ST()?stMarket(cur):get(`/coins/markets?vs_currency=${cur}&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d`)}
+async function ohlcOf(id,cur,d){
+  if(ST())return stOhlc(id,cur,d);
+  const raw=await get(`/coins/${encodeURIComponent(id)}/ohlc?vs_currency=${cur}&days=${d}`);
+  return (raw||[]).map(([t,o,h,l,c])=>({t,o,h,l,c}));
+}
+async function histOf(id,cur,r){if(ST())return stHist(id,cur,r);const d=await get(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=${cur}&days=${r}`);return d.prices||[]}
+async function yearOf(id,cur){
+  if(ST()){const cs=stCandles(await stSeries(id),'y1',cur);return cs.map(x=>[x.t,x.c])}
+  const d=await get(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=${cur}&days=365&interval=daily`);return d.prices||[];
+}
+
 function spark(arr){
   if(!arr||arr.length<2)return '';
   const mn=Math.min(...arr),mx=Math.max(...arr),k=mx-mn||1;
@@ -241,6 +316,9 @@ function spark(arr){
   return `<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline fill="none" stroke="${arr.at(-1)>=arr[0]?'var(--up)':'var(--red)'}" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
 }
 
+function renderHead(){
+  $('thead').innerHTML=`<tr><th></th><th>${ST()?'Akcie':'Mince'}</th><th>Cena</th><th class="h1c">1 h</th><th>${ST()?'Den':'24 h'}</th><th class="h7c">${ST()?'Týden':'7 d'}</th><th class="mcap">${ST()?'Burza':'Tržní kap.'}</th><th class="spk">${ST()?'5 dní':'7 dní'}</th></tr>`;
+}
 function renderRows(){
   let list=S.coins;
   if(S.tab==='fav')list=list.filter(c=>S.favs.includes(c.id));
@@ -252,20 +330,27 @@ function renderRows(){
     <td class="h1c">${pct(c.price_change_percentage_1h_in_currency)}</td>
     <td>${pct(c.price_change_percentage_24h_in_currency)}</td>
     <td class="h7c">${pct(c.price_change_percentage_7d_in_currency)}</td>
-    <td class="mcap">${money(c.market_cap,true)}</td>
+    <td class="mcap">${c.stock?esc(c.stock.ex):money(c.market_cap,true)}</td>
     <td class="spk">${spark(c.sparkline_in_7d?.price)}</td></tr>`).join('')
-    :`<tr><td colspan="8" class="empty">${S.tab==='fav'?'Zatím žádné oblíbené. Klikněte na ☆ u mince.':'Nic nenalezeno.'}</td></tr>`;
+    :`<tr><td colspan="8" class="empty">${S.tab==='fav'?`Zatím žádné oblíbené. Klikněte na ☆ u ${ST()?'akcie':'mince'}.`
+      :ST()&&/^[A-Za-z0-9.^=-]{1,15}$/.test(S.q)?`${esc(S.q.toUpperCase())} v seznamu není. <button type="button" class="addst" data-addst="${esc(S.q.toUpperCase())}">Přidat ${esc(S.q.toUpperCase())} do seznamu pro hlídač</button><br><small>Zadejte ticker z Yahoo Finance, např. AAPL, SAP.DE nebo CEZ.PR.</small>`
+      :'Nic nenalezeno.'}</td></tr>`;
 }
 
 function renderDetail(){
   $('d-head').className='';
   const c=byId(S.sel);
-  if(!c){$('d-head').innerHTML='<div class="empty">Vyberte minci v tabulce.</div>';return}
-  $('d-head').innerHTML=`<div style="color:var(--mute)">${esc(c.name)} · ${esc(c.symbol.toUpperCase())} · #${esc(c.market_cap_rank)}</div>
+  if(!c){$('d-head').innerHTML=`<div class="empty">Vyberte ${ST()?'akcii':'minci'} v tabulce.</div>`;return}
+  const x=c.stock;
+  $('d-head').innerHTML=x?`<div style="color:var(--mute)">${esc(c.name)} · ${esc(c.symbol)} · ${esc(x.ex)}</div>
+    <div class="big">${money(c.current_price)}</div><div>${pct(c.price_change_percentage_24h_in_currency)} za den${x.cur!==S.cur.toUpperCase()?` · ${esc(moneyC(x.p,x.cur))}`:''}</div>`
+    :`<div style="color:var(--mute)">${esc(c.name)} · ${esc(c.symbol.toUpperCase())} · #${esc(c.market_cap_rank)}</div>
     <div class="big">${money(c.current_price)}</div><div>${pct(c.price_change_percentage_24h_in_currency)} za 24 h</div>`;
-  $('ranges').innerHTML=RANGES.map(([d,l])=>`<button type="button" data-r="${d}" aria-pressed="${d===S.range}">${l}</button>`).join('');
-  $('d-kv').innerHTML=[['Max. 24 h',money(c.high_24h)],['Min. 24 h',money(c.low_24h)],['Objem 24 h',money(c.total_volume,true)],
-    ['Tržní kapitalizace',money(c.market_cap,true)],['Historické maximum',money(c.ath)],['Od maxima',pct(c.ath_change_percentage)]]
+  $('ranges').innerHTML=RANGES().map(([d,l])=>`<button type="button" data-r="${d}" aria-pressed="${d===S.range}">${l}</button>`).join('');
+  $('d-kv').innerHTML=(x?[['Max. dne',money(c.high_24h)],['Min. dne',money(c.low_24h)],['Objem (ks)',x.vol==null?'–':esc(x.vol.toLocaleString('cs-CZ'))],
+    ['Poslední obchod',x.t?esc(new Date(x.t*1e3).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})):'–'],
+    ['Maximum 52 týdnů',money(c.ath)],['Od maxima',pct(c.ath_change_percentage)]]:[['Max. 24 h',money(c.high_24h)],['Min. 24 h',money(c.low_24h)],['Objem 24 h',money(c.total_volume,true)],
+    ['Tržní kapitalizace',money(c.market_cap,true)],['Historické maximum',money(c.ath)],['Od maxima',pct(c.ath_change_percentage)]])
     .map(([k,v])=>`<div><span>${k}</span>${v}</div>`).join('');
   drawChart();renderOutlook();
 }
@@ -280,7 +365,7 @@ function drawChart(){
   const line=pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
   const col=vs.at(-1)>=vs[0]?'var(--up)':'var(--red)';
   const ticks=[0,.5,1].map(f=>mn+k*f);
-  const fmtT=t=>new Date(t).toLocaleString('cs-CZ',S.range<=1?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'numeric'});
+  const tf=timeFmt(t1-t0),fmtT=t=>new Date(t).toLocaleString('cs-CZ',tf);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=ticks.map(v=>`<line x1="${P[3]}" x2="${W-P[1]}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P[3]-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(money(v,true))}</text>`).join('')
     +`<polygon points="${X(t0)},${H-P[2]} ${line} ${X(t1)},${H-P[2]}" fill="${col}" opacity=".12"/>`
@@ -291,8 +376,8 @@ function drawChart(){
 async function loadHist(){
   const id=S.sel,range=S.range,cur=S.cur;
   S.hist={id:null};drawChart();
-  try{const d=await get(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=${cur}&days=${range}`);
-    if(id===S.sel&&range===S.range&&cur===S.cur){S.hist={id,range,cur,prices:d.prices||[]};drawChart()}}
+  try{const prices=await histOf(id,cur,range);
+    if(id===S.sel&&range===S.range&&cur===S.cur){S.hist={id,range,cur,prices};drawChart()}}
   catch(e){S.hist={err:e.message};drawChart()}
 }
 
@@ -305,9 +390,9 @@ function renderPf(){
     return `<div class="pf-row"><div><b>${esc(c?.name||id)}</b><br><small style="color:var(--mute)">${esc(amt.toLocaleString('cs-CZ'))} ${esc(c?.symbol.toUpperCase()||'')}</small></div>
       <div style="text-align:right">${money(v)}<br><small>${pct(c?.price_change_percentage_24h_in_currency)}</small></div>
       <button type="button" data-rm="${esc(id)}" aria-label="Odebrat">✕</button></div>`}).join('')
-    :'<div class="empty">Přidejte mince, které držíte, a uvidíte jejich hodnotu.</div>';
+    :`<div class="empty">Přidejte ${ST()?'akcie':'mince'}, které držíte, a uvidíte jejich hodnotu.</div>`;
   $('pf-total').textContent=money(tot);
-  $('pf-chg').innerHTML=rows.length&&prev?`${pct((tot/prev-1)*100)} za 24 h (${money(tot-prev)})`:'';
+  $('pf-chg').innerHTML=rows.length&&prev?`${pct((tot/prev-1)*100)} za ${ST()?'den':'24 h'} (${money(tot-prev)})`:'';
 }
 
 /* ---------- Výhled ---------- */
@@ -320,7 +405,8 @@ const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
 const sdev=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
 const sign=v=>(v>=0?'+':'')+v.toFixed(1).replace('.',',')+' %';
 
-function stats(prices){
+// f převádí kalendářní dny na obchodní (akcie se obchodují cca 252 dní v roce).
+function stats(prices,f=1){
   const p=prices.map(x=>x[1]).filter(v=>v>0);if(p.length<40)return null;
   const r=p.slice(1).map((v,i)=>Math.log(v/p[i]));
   const mu=mean(r),sd=sdev(r),P=p.at(-1);
@@ -329,17 +415,17 @@ function stats(prices){
   const rsi=l===0?100:100-100/(1+g/l);
   const y=p.slice(-90).map(Math.log),xm=(y.length-1)/2,ym=mean(y);
   const slope=y.reduce((s,v,i)=>s+(i-xm)*(v-ym),0)/y.reduce((s,_,i)=>s+(i-xm)**2,0);
-  return {mu,sd,P,sma50:sma(50),sma200:sma(200),rsi,vol30:sdev(r.slice(-30))*Math.sqrt(365),trend30:(Math.exp(slope*30)-1)*100,
-    q:(h,z)=>P*Math.exp(mu*h+z*sd*Math.sqrt(h)),
-    pAbove:(h,t)=>1-Phi((Math.log(t/P)-mu*h)/(sd*Math.sqrt(h)))};
+  return {mu,sd,P,sma50:sma(50),sma200:sma(200),rsi,vol30:sdev(r.slice(-30))*Math.sqrt(365*f),trend30:(Math.exp(slope*30*f)-1)*100,
+    q:(h,z)=>(h*=f,P*Math.exp(mu*h+z*sd*Math.sqrt(h))),
+    pAbove:(h,t)=>(h*=f,1-Phi((Math.log(t/P)-mu*h)/(sd*Math.sqrt(h))))};
 }
 
 async function loadYear(){
   const id=S.sel,cur=S.cur,key=id+'|'+cur;
   if(S.yr?.key===key&&Date.now()-S.yr.at<6e5){renderOutlook();return}
   S.yr={key:null};renderOutlook();
-  try{const d=await get(`/coins/${encodeURIComponent(id)}/market_chart?vs_currency=${cur}&days=365&interval=daily`);
-    if(id===S.sel&&cur===S.cur){S.yr={key,at:Date.now(),prices:d.prices||[]};renderOutlook()}}
+  try{const prices=await yearOf(id,cur);
+    if(id===S.sel&&cur===S.cur){S.yr={key,at:Date.now(),prices};renderOutlook()}}
   catch(e){S.yr={err:e.message};renderOutlook()}
 }
 
@@ -351,7 +437,7 @@ function renderOutlook(){
   $('horiz').innerHTML=HZ.map(([d,l])=>`<button type="button" data-h="${d}" aria-pressed="${d===S.hz}">${l}</button>`).join('');
   if(!c){$('o-title').textContent='Výhled';return}
   $('o-title').textContent='Výhled: '+c.name;
-  const yr=S.yr,st=yr?.key===S.sel+'|'+S.cur?stats(yr.prices):null;
+  const yr=S.yr,st=yr?.key===S.sel+'|'+S.cur?stats(yr.prices,ST()?252/365:1):null;
   const ans=anFor(c.id),same=ans.filter(a=>a.cur===S.cur);
   const ts=same.map(a=>a.tgt).sort((a,b)=>a-b),m=ts.length>>1;
   const cons=ts.length?(ts.length%2?ts[m]:(ts[m-1]+ts[m])/2):null;
@@ -429,27 +515,25 @@ $('an-list').addEventListener('click',e=>{const b=e.target.closest('[data-an]');
 const ro2=new ResizeObserver(()=>renderOutlook());ro2.observe($('ochart'));
 
 /* ---------- Svíčky ---------- */
-S.cr=load('ks.cr',30);S.ohlc=null;
-const CR=[[1,'1 den',' (30 min)'],[7,'7 dní',' (4 h)'],[30,'30 dní',' (4 h)'],[90,'90 dní',' (4 dny)'],[365,'1 rok',' (4 dny)']];
 const {ema,rsiOf,detect,analyze}=window.KS;
 
 async function loadOhlc(){
   const id=S.sel,cur=S.cur,d=S.cr,key=[id,cur,d].join('|');
   if(S.ohlc?.key!==key){S.ohlc={key:null};renderCandles()}
-  try{const raw=await get(`/coins/${encodeURIComponent(id)}/ohlc?vs_currency=${cur}&days=${d}`);
-    if(key===[S.sel,S.cur,S.cr].join('|')){S.ohlc={key,cs:(raw||[]).map(([t,o,h,l,c])=>({t,o,h,l,c}))};renderCandles();
+  try{const cs=await ohlcOf(id,cur,d);
+    if(key===[S.sel,S.cur,S.cr].join('|')){S.ohlc={key,cs};renderCandles();
       if(S.ohlc.A)setSig(id,cur+'|'+d,S.ohlc.A);renderSignals()}}
   catch(e){S.ohlc={err:e.message};renderCandles()}
 }
 
 function renderCandles(){
   const c=byId(S.sel);
-  $('cranges').innerHTML=CR.map(([d,l])=>`<button type="button" data-c="${d}" aria-pressed="${d===S.cr}">${l}</button>`).join('');
+  $('cranges').innerHTML=CRS().map(([d,l])=>`<button type="button" data-c="${d}" aria-pressed="${d===S.cr}">${l}</button>`).join('');
   $('c-title').textContent='Svíčkový graf'+(c?': '+c.name:'');
   const o=S.ohlc,ok=o?.key===[S.sel,S.cur,S.cr].join('|')&&o.cs.length>=10;
   if(!ok){$('cchart').innerHTML='';$('c-info').textContent=o?.err||(o?.cs?'Málo dat pro analýzu.':'Načítám svíčky…');$('c-verdict').innerHTML=$('c-why').innerHTML='';return}
   const A=analyze(o.cs);S.ohlc.A=A;
-  const tf=CR.find(x=>x[0]===S.cr);
+  const tf=CRS().find(x=>x[0]===S.cr);
   $('c-verdict').innerHTML=`<div class="verdict" style="background:${A.verdict[1]}"><div class="big">${A.verdict[0]}</div><small>skóre ${A.score>=0?'+':''}${A.score.toFixed(1).replace('.',',')} · ${esc(tf[1]+tf[2])}</small></div>`;
   $('c-why').innerHTML=A.why.map(([s,t,d])=>`<div class="ln"><span><b style="color:var(--ink);font-weight:600">${esc(t)}</b> · ${esc(d)}</span><span class="${s>0?'up':s<0?'dn':''}">${s>0?'+':''}${s.toFixed(1).replace('.',',')}</span></div>`).join('');
   drawCandles(o.cs.length-1);
@@ -460,7 +544,7 @@ function drawCandles(hi){
   const cs=o.cs,A=o.A,svg=$('cchart'),W=svg.clientWidth||600,H=300,P=[14,10,24,84],n=cs.length;
   const mn=Math.min(...cs.map(x=>x.l)),mx=Math.max(...cs.map(x=>x.h)),pad=(mx-mn)*.06||1,lo=mn-pad,top=mx+pad;
   const slot=(W-P[1]-P[3])/n,cw=Math.max(1,slot*.65),X=i=>P[3]+slot*(i+.5),Y=v=>P[0]+(1-(v-lo)/(top-lo))*(H-P[0]-P[2]);
-  const fmt=t=>new Date(t).toLocaleString('cs-CZ',S.cr<=1?{hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'numeric'});
+  const tfm=timeFmt(cs.at(-1).t-cs[0].t),fmt=t=>new Date(t).toLocaleString('cs-CZ',tfm);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=[lo+pad,(lo+top)/2,top-pad].map(v=>`<line x1="${P[3]}" x2="${W-P[1]}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P[3]-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(money(v,true))}</text>`).join('')
     +(hi!=null?`<rect x="${X(hi)-slot/2}" y="${P[0]}" width="${slot}" height="${H-P[0]-P[2]}" fill="var(--line)" opacity=".6"/>`:'')
@@ -476,7 +560,7 @@ function drawCandles(hi){
     $('c-info').innerHTML=`${esc(new Date(x.t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}))} · O ${esc(money(x.o))} · H ${esc(money(x.h))} · L ${esc(money(x.l))} · C ${esc(money(x.c))} ${pct(ch)}${pt?' · <b style="color:var(--ink)">'+esc(pt)+'</b>':''}`}
 }
 
-$('cranges').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.cr=+b.dataset.c;save('ks.cr',S.cr);loadOhlc();loadSignals()}});
+$('cranges').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){S.cr=+b.dataset.c;save(K('cr'),S.cr);loadOhlc();loadSignals()}});
 $('cchart').addEventListener('pointermove',e=>{const o=S.ohlc;if(!o?.A)return;const r=e.currentTarget.getBoundingClientRect(),W=r.width,P3=84,P1=10;
   const i=Math.floor((e.clientX-r.left-P3)/((W-P1-P3)/o.cs.length));if(i>=0&&i<o.cs.length)drawCandles(i)});
 $('cchart').addEventListener('pointerleave',()=>drawCandles(S.ohlc?.cs?.length-1));
@@ -494,8 +578,7 @@ async function loadSignals(force){
     const g=S.sig[id];if(!force&&g?.key===sigKey()&&g.A&&Date.now()-g.at<3e5)continue;
     const key=sigKey(),[cur,d]=key.split('|');
     S.sig[id]={key,loading:true};renderSignals();
-    try{const raw=await get(`/coins/${encodeURIComponent(id)}/ohlc?vs_currency=${cur}&days=${d}`);
-      const cs=(raw||[]).map(([t,o,h,l,c])=>({t,o,h,l,c}));
+    try{const cs=await ohlcOf(id,cur,+d);
       if(cs.length>=10)setSig(id,key,analyze(cs));else S.sig[id]={key,err:'málo dat'}}
     catch(e){S.sig[id]={key,err:e.message}}
     renderSignals();renderRows();
@@ -514,9 +597,9 @@ function setSig(id,key,A){
   if(prev&&prev!==now)alertChange(id,key,prev,A);
 }
 function alertChange(id,key,from,A){
-  const c=byId(id),[,d]=key.split('|'),tf=CR.find(x=>x[0]===+d)||CR[2];
+  const c=byId(id),[,d]=key.split('|'),tf=CRS().find(x=>x[0]===+d)||CRS()[2];
   const top=A.why.slice().sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];
-  const ev={t:Date.now(),id,name:c?.name||id,from,to:A.verdict[0],score:A.score,why:top?top[1]:'',tf:tf[1]+tf[2]};
+  const ev={t:Date.now(),id,mk:S.mk,name:c?.name||id,from,to:A.verdict[0],score:A.score,why:top?top[1]:'',tf:tf[1]+tf[2]};
   S.alerts=[ev,...S.alerts].slice(0,30);S.unread++;
   save('ks.alerts',S.alerts);save('ks.unread',S.unread);
   const title=`${ev.name}: ${ev.from} → ${ev.to}`,body=`Skóre ${ev.score>=0?'+':''}${ev.score.toFixed(1).replace('.',',')} · ${ev.why} · svíčky ${ev.tf}`;
@@ -524,13 +607,13 @@ function alertChange(id,key,from,A){
 }
 function showToast(ev,title,body){
   const t=$('toast');t.style.setProperty('--c',ev.to==='KOUPIT'?'var(--up)':ev.to==='PRODAT'?'var(--red)':'#6b747c');
-  t.innerHTML=`<b>${esc(title)}</b><small>${esc(body)}</small>`;t.dataset.id=ev.id;t.style.display='block';
+  t.innerHTML=`<b>${esc(title)}</b><small>${esc(body)}</small>`;t.dataset.id=ev.id;t.dataset.mk=ev.mk||S.mk;t.style.display='block';
   clearTimeout(showToast.h);showToast.h=setTimeout(()=>t.style.display='none',10000);
 }
 async function sysNotify(id,title,body){
   if(!canNotify||Notification.permission!=='granted')return;
   try{const reg=await navigator.serviceWorker?.getRegistration();
-    if(reg)await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'sig-'+id,data:{id}});
+    if(reg)await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'sig-'+id,data:{id,mk:S.mk}});
     else new Notification(title,{body,icon:'icon-192.png',tag:'sig-'+id})}catch{}
 }
 function setBadge(){try{S.unread?navigator.setAppBadge?.(S.unread):navigator.clearAppBadge?.()}catch{}}
@@ -541,36 +624,48 @@ function renderAlerts(){
       :'Tento prohlížeč systémová upozornění nepodporuje. Změny uvidíte tady.'}
   else if(Notification.permission==='granted'){btn.hidden=true;st.textContent='Upozornění jsou zapnutá, když je aplikace otevřená nebo na pozadí.'}
   else if(Notification.permission==='denied'){btn.hidden=true;st.textContent='Upozornění jsou zakázaná v nastavení zařízení. Změny uvidíte tady.'}
-  else{btn.hidden=false;st.textContent='Dostanete zprávu, když se signál oblíbené mince změní.'}
+  else{btn.hidden=false;st.textContent='Dostanete zprávu, když se signál oblíbené mince nebo akcie změní.'}
   const a=S.alerts.slice(0,10);
   $('al-box').innerHTML=a.length?`<h3><span>Poslední změny${S.unread?` (${S.unread} nové)`:''}</span><span>${S.unread?'<button type="button" id="al-read">Přečteno</button>':''}<button type="button" id="al-clr">Vymazat</button></span></h3>`
     +a.map((e,i)=>`<div class="al-row${i<S.unread?' new':''}"><span>${esc(e.name)}: ${esc(e.from)} → <span class="${e.to==='KOUPIT'?'up':e.to==='PRODAT'?'dn':''}">${esc(e.to)}</span> <small>· ${esc(e.tf)}</small></span><small>${esc(new Date(e.t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}))}</small></div>`).join('')
     :'';
 }
 $('al-on').addEventListener('click',async()=>{
-  try{const p=await Notification.requestPermission();if(p==='granted')sysNotify('test','Upozornění zapnutá','Ozvu se, když se signál oblíbené mince změní.')}catch{}
+  try{const p=await Notification.requestPermission();if(p==='granted')sysNotify('test','Upozornění zapnutá','Ozvu se, když se signál oblíbené mince nebo akcie změní.')}catch{}
   renderAlerts()});
 $('al-box').addEventListener('click',e=>{
   if(e.target.id==='al-read'){S.unread=0}
   else if(e.target.id==='al-clr'){S.alerts=[];S.unread=0;save('ks.alerts',S.alerts)}
   else return;
   save('ks.unread',S.unread);setBadge();renderAlerts()});
-$('toast').addEventListener('click',e=>{const id=e.currentTarget.dataset.id;e.currentTarget.style.display='none';
-  if(id&&byId(id)){S.sel=id;save('ks.sel',S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc();$('candles').scrollIntoView()}});
+$('toast').addEventListener('click',e=>{const{id,mk}=e.currentTarget.dataset;e.currentTarget.style.display='none';openItem(id,mk,true)});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',e=>{const id=e.data?.open;if(id&&byId(id)){S.sel=id;save('ks.sel',S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc()}});
+  navigator.serviceWorker.addEventListener('message',e=>{const id=e.data?.open;if(id)openItem(id,e.data.mk,true)});
 }
-const wl=()=>JSON.stringify({currency:S.cur,days:S.cr,coins:S.favs},null,2);
-$('wl-copy').addEventListener('click',async()=>{$('wl-json').textContent=wl();
-  try{await navigator.clipboard.writeText(wl());$('wl-msg').textContent='Zkopírováno.'}catch{$('wl-msg').textContent='Kopírování se nepovedlo, označte text níže.'}});
-document.querySelector('.srv').addEventListener('toggle',()=>{$('wl-json').textContent=wl()});
+// Seznam pro hlídač: oblíbené z obou trhů a celý seznam akcií (i nově přidané tickery).
+S.stExtra=load('ks.st.extra',[]);
+async function wl(){
+  if(!stSum)try{await stLoadSum()}catch{}
+  const uniq=a=>[...new Set(a)];
+  const stocks=uniq([...(stSum?.stocks||[]).map(x=>x.s),...(stSum?.failed||[]),...S.stExtra]);
+  const o={currency:S.cur,days:load('ks.cr',DEF.crypto.cr),coins:load('ks.favs',DEF.crypto.favs),
+    stocks,stockDays:load('ks.st.cr',DEF.st.cr),stockFavs:load('ks.st.favs',DEF.st.favs)};
+  if(!stSum&&!S.stExtra.length)delete o.stocks;
+  return JSON.stringify(o,null,2);
+}
+$('wl-copy').addEventListener('click',async()=>{
+  // Text se připraví dopředu, Safari dovolí kopírovat jen hned po klepnutí.
+  const txt=$('wl-json').textContent||await wl();$('wl-json').textContent=txt;
+  try{await navigator.clipboard.writeText(txt);$('wl-msg').textContent='Zkopírováno.'}catch{$('wl-msg').textContent='Kopírování se nepovedlo, označte text níže.'}});
+const wlShow=async()=>{$('wl-json').textContent=await wl()};
+document.querySelector('.srv').addEventListener('toggle',wlShow);
 renderAlerts();setBadge();
 
 function renderSignals(){
-  const tf=CR.find(x=>x[0]===S.cr);
+  const tf=CRS().find(x=>x[0]===S.cr);
   $('fs-sub').textContent=`Svíčky ${tf[1]}${tf[2]} · stejná pravidla jako u svíčkového grafu · klepnutím otevřete detail`;
-  if(!S.favs.length){$('fs-list').innerHTML='<div class="empty">Označte mince hvězdičkou ☆ v tabulce a tady uvidíte jejich signál koupit / prodat / držet.</div>';return}
+  if(!S.favs.length){$('fs-list').innerHTML=`<div class="empty">Označte ${ST()?'akcie':'mince'} hvězdičkou ☆ v tabulce a tady uvidíte jejich signál koupit / prodat / držet.</div>`;return}
   const ord={KOUPIT:0,DRŽET:1,PRODAT:2};
   const rows=S.favs.map(id=>({id,c:byId(id),g:S.sig[id]?.key===sigKey()?S.sig[id]:null}))
     .sort((a,b)=>(a.g?.A?ord[a.g.A.verdict[0]]:3)-(b.g?.A?ord[b.g.A.verdict[0]]:3)||(b.g?.A?.score??0)-(a.g?.A?.score??0));
@@ -582,18 +677,22 @@ function renderSignals(){
       <span style="text-align:center">${v}</span><span class="why"><small>${top?esc(top[1])+' · '+esc(top[2]):''}</small></span></button>`}).join('');
 }
 $('fs-list').addEventListener('click',e=>{const b=e.target.closest('[data-sig]');if(!b)return;
-  S.sel=b.dataset.sig;save('ks.sel',S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc();
+  S.sel=b.dataset.sig;save(K('sel'),S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc();
   $('candles').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
 async function loadMarket(){
   $('status').textContent='Načítám…';
+  const mk=S.mk;
   try{
-    S.coins=await get(`/coins/markets?vs_currency=${S.cur}&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d`);
+    const coins=await marketOf(S.cur);
+    if(mk!==S.mk)return;
+    S.coins=coins;
     $('err').innerHTML='';
-    $('status').textContent='Aktualizováno '+new Date().toLocaleTimeString('cs-CZ');
+    $('status').textContent=ST()&&stSum?.updated?'Data akcií z '+new Date(stSum.updated).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'Aktualizováno '+new Date().toLocaleTimeString('cs-CZ');
     if(!byId(S.sel)&&S.coins[0])S.sel=S.coins[0].id;
     renderRows();renderDetail();renderPf();
   }catch(e){
+    if(mk!==S.mk)return;
     $('status').textContent='Chyba načítání';
     $('err').innerHTML=`<div class="err">${esc(e.message)}</div>`;
   }
@@ -606,16 +705,48 @@ $('q').addEventListener('input',e=>{S.q=e.target.value.trim();renderRows()});
 for(const t of ['all','fav'])$('t-'+t).addEventListener('click',()=>{S.tab=t;$('t-all').setAttribute('aria-pressed',t==='all');$('t-fav').setAttribute('aria-pressed',t==='fav');renderRows()});
 $('rows').addEventListener('click',e=>{
   const f=e.target.closest('[data-fav]');
-  if(f){const id=f.dataset.fav;S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save('ks.favs',S.favs);renderRows();loadSignals();return}
+  if(f){const id=f.dataset.fav;S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save(K('favs'),S.favs);renderRows();loadSignals();return}
+  const a=e.target.closest('[data-addst]');
+  if(a){const t=a.dataset.addst;if(!S.stExtra.includes(t))S.stExtra=[...S.stExtra,t];save('ks.st.extra',S.stExtra);
+    const d=document.querySelector('.srv');d.open=true;wlShow();d.scrollIntoView();
+    $('wl-msg').textContent=`${t} je v seznamu níže. Zkopírujte ho do watchlist.json, data se objeví po dalším běhu hlídače.`;return}
   const tr=e.target.closest('tr[data-id]');
-  if(tr){S.sel=tr.dataset.id;save('ks.sel',S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc()}
+  if(tr){S.sel=tr.dataset.id;save(K('sel'),S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc()}
 });
-$('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.range=+b.dataset.r;save('ks.range',S.range);renderDetail();loadHist()}});
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.range=+b.dataset.r;save(K('range'),S.range);renderDetail();loadHist()}});
 $('pf-form').addEventListener('submit',e=>{e.preventDefault();const id=$('pf-coin').value,a=parseFloat($('pf-amt').value);
-  if(!id||!(a>0))return;S.pf[id]=(S.pf[id]||0)+a;save('ks.pf',S.pf);$('pf-amt').value='';renderPf()});
-$('pf-list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];save('ks.pf',S.pf);renderPf()}});
+  if(!id||!(a>0))return;S.pf[id]=(S.pf[id]||0)+a;save(K('pf'),S.pf);$('pf-amt').value='';renderPf()});
+$('pf-list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];save(K('pf'),S.pf);renderPf()}});
+
+/* ---------- Přepínání Krypto / Akcie ---------- */
+function renderMode(){
+  $('m-crypto').setAttribute('aria-pressed',!ST());$('m-st').setAttribute('aria-pressed',ST());
+  $('ttl').textContent=ST()?'Akciový sledovač':'Krypto sledovač';document.title=$('ttl').textContent;
+  $('q').placeholder=ST()?'Hledat akcii nebo ticker…':'Hledat minci…';$('q').setAttribute('aria-label',$('q').placeholder);
+  $('t-all').textContent=ST()?'Všechny':'Top 100';
+  $('foot').innerHTML=ST()?'Data: <a href="https://finance.yahoo.com" target="_blank" rel="noopener">Yahoo Finance</a> přes hlídač na GitHubu · obnova každých 30 minut, ceny se zpožděním · přepočet měny aktuálním kurzem · oblíbené a portfolio se ukládají jen v tomto prohlížeči'
+    :'Data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · obnova každou minutu · oblíbené a portfolio se ukládají jen v tomto prohlížeči';
+  renderHead();
+  $('rows').innerHTML='<tr><td colspan="8" class="empty">Načítám trh…</td></tr>';
+  renderPf();renderDetail();renderCandles();renderSignals();
+}
+function setMode(mk){
+  if(mk===S.mk)return;
+  S.mk=mk;save('ks.mk',mk);modeState();renderMode();
+  loadMarket().then(()=>{loadHist();loadYear();loadOhlc();loadSignals()});
+}
+$('m-crypto').addEventListener('click',()=>setMode('crypto'));
+$('m-st').addEventListener('click',()=>setMode('st'));
+// Otevře minci či akcii (z upozornění), v případě potřeby přepne trh.
+async function openItem(id,mk,scroll){
+  if(mk&&mk!==S.mk){setMode(mk);await new Promise(r=>{let n=0;const w=()=>S.coins.length||++n>100?r():setTimeout(w,200);w()})}
+  if(!byId(id))return;
+  S.sel=id;save(K('sel'),S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc();
+  if(scroll)$('candles').scrollIntoView();
+}
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 
+renderMode();
 loadMarket().then(()=>{loadHist();loadYear();loadOhlc();setTimeout(loadSignals,3000)});
 setInterval(loadMarket,60000);
 setInterval(()=>{loadOhlc();loadSignals()},300000);

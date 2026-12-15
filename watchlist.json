@@ -7,5 +7,37 @@
     "solana",
     "ripple",
     "polygon-ecosystem-token"
+  ],
+  "stocks": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "BRK-B",
+    "JPM",
+    "V",
+    "NFLX",
+    "AMD",
+    "KO",
+    "MCD",
+    "SPY",
+    "ASML.AS",
+    "SAP.DE",
+    "SIE.DE",
+    "MC.PA",
+    "NOVO-B.CO",
+    "CEZ.PR",
+    "KOMB.PR",
+    "MONET.PR",
+    "ERBAG.PR"
+  ],
+  "stockDays": 90,
+  "stockFavs": [
+    "AAPL",
+    "NVDA",
+    "CEZ.PR"
   ]
 }
