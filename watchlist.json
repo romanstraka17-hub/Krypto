@@ -61,7 +61,10 @@
     "LLY",
     "PLTR",
     "005930.KS",
-    "000660.KS"
+    "000660.KS",
+    "ADYEN.AS",
+    "BAB.L",
+    "MU"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -100,6 +103,9 @@
     "MSFT",
     "PLTR",
     "005930.KS",
-    "000660.KS"
+    "000660.KS",
+    "ADYEN.AS",
+    "BAB.L",
+    "MU"
   ]
 }
