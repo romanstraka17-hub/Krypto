@@ -59,7 +59,9 @@
     "SAF.PA",
     "KOG.OL",
     "LLY",
-    "PLTR"
+    "PLTR",
+    "005930.KS",
+    "000660.KS"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -96,6 +98,8 @@
     "KOG.OL",
     "LLY",
     "MSFT",
-    "PLTR"
+    "PLTR",
+    "005930.KS",
+    "000660.KS"
   ]
 }
