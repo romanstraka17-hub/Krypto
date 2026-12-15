@@ -8,8 +8,8 @@
     "since": "2026-12-15T11:58:27.270Z"
   },
   "solana|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-15T13:43:19.395Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-15T17:35:25.112Z"
   },
   "ripple|czk|30": {
     "verdict": "DRŽET",
@@ -128,8 +128,8 @@
     "since": "2026-12-15T14:55:47.999Z"
   },
   "GE|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:55:47.999Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-15T17:36:34.924Z"
   },
   "RTX|stock|90": {
     "verdict": "DRŽET",
