@@ -108,7 +108,11 @@ async function fetchStock(sym) {
   for (const c of new Set(['USD', 'EUR', ...stocks.map(x => x.cur)])) {
     if (fx[c]) continue;
     try { const r = await chart(`${c}CZK=X`, '5d', '1d'); fx[c] = r.meta.regularMarketPrice; }
-    catch (e) { console.error(`kurz ${c}: ${e.message}`); }
+    catch (e) {
+      // Ne každá měna má přímý kurz ke koruně (např. HKD), pak se počítá přes USD.
+      try { const r = await chart(`USD${c}=X`, '5d', '1d'); if (fx.USD && r.meta.regularMarketPrice) fx[c] = fx.USD / r.meta.regularMarketPrice; }
+      catch (e2) { console.error(`kurz ${c}: ${e.message}; přes USD: ${e2.message}`); }
+    }
     await sleep(400);
   }
   const ok = stocks.filter(x => fx[x.cur]);
