@@ -94,7 +94,7 @@ h3{font:600 16px "Inter Tight",Inter,sans-serif;margin:16px 0 8px}
 #toast small{color:#c7cdd2}
 .srv{margin:12px 0 4px}.srv summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .srv pre{background:light-dark(#eef1f3,#272c31);padding:10px;border-radius:8px;font-size:13px;margin:8px 0 0}
-header .mk{margin:0}header .mk button{background:transparent;border-color:#3a4147}header .mk button[aria-pressed=true]{background:#fff;color:#0b0d0f;border-color:#fff}
+header .mk{display:flex;gap:8px}header .mk a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #3a4147;color:#fff;text-decoration:none;font-weight:600}header .mk a[aria-current=page]{background:#fff;color:#0b0d0f;border-color:#fff}
 .addst{margin-top:8px}
 footer{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 footer a{color:inherit}
@@ -104,10 +104,10 @@ footer a{color:inherit}
 <header>
   <h1 id="ttl">Krypto sledovač</h1>
   <div class="ctl">
-    <div class="tabs bar mk" role="group" aria-label="Trh">
-      <button id="m-crypto" type="button" aria-pressed="true">Krypto</button>
-      <button id="m-st" type="button" aria-pressed="false">Akcie</button>
-    </div>
+    <nav class="mk" aria-label="Stránky">
+      <a href="./" aria-current="page">Krypto</a>
+      <a href="akcie.html">Akcie</a>
+    </nav>
     <label for="cur" style="font-size:14px">Měna</label>
     <select id="cur"><option value="czk">CZK</option><option value="usd">USD</option><option value="eur">EUR</option></select>
     <button id="refresh" type="button">Obnovit</button>
@@ -213,7 +213,7 @@ const CR_C=[[1,'1 den',' (30 min)'],[7,'7 dní',' (4 h)'],[30,'30 dní',' (4 h)'
 const CR_S=[[5,'5 dní',' (15 min)'],[30,'1 měsíc',' (1 h)'],[90,'3 měsíce',' (1 den)'],[365,'1 rok',' (1 den)'],[730,'2 roky',' (1 týden)']];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const S={cur:load('ks.cur','czk'),mk:load('ks.mk','crypto')==='st'?'st':'crypto',tab:'all',q:'',coins:[],hist:null};
+const S={cur:load('ks.cur','czk'),mk:'crypto',tab:'all',q:'',coins:[],hist:null};
 const ST=()=>S.mk==='st';
 const RANGES=()=>ST()?RANGES_S:RANGES_C,CRS=()=>ST()?CR_S:CR_C;
 // Oblíbené, portfolio, výběr a rozsahy má každý trh zvlášť (akcie pod klíči ks.st.*).
@@ -718,9 +718,8 @@ $('pf-form').addEventListener('submit',e=>{e.preventDefault();const id=$('pf-coi
   if(!id||!(a>0))return;S.pf[id]=(S.pf[id]||0)+a;save(K('pf'),S.pf);$('pf-amt').value='';renderPf()});
 $('pf-list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];save(K('pf'),S.pf);renderPf()}});
 
-/* ---------- Přepínání Krypto / Akcie ---------- */
+/* ---------- Texty podle trhu (krypto stránka / stránka akcií) ---------- */
 function renderMode(){
-  $('m-crypto').setAttribute('aria-pressed',!ST());$('m-st').setAttribute('aria-pressed',ST());
   $('ttl').textContent=ST()?'Akciový sledovač':'Krypto sledovač';document.title=$('ttl').textContent;
   $('q').placeholder=ST()?'Hledat akcii nebo ticker…':'Hledat minci…';$('q').setAttribute('aria-label',$('q').placeholder);
   $('t-all').textContent=ST()?'Všechny':'Top 100';
@@ -730,16 +729,9 @@ function renderMode(){
   $('rows').innerHTML='<tr><td colspan="8" class="empty">Načítám trh…</td></tr>';
   renderPf();renderDetail();renderCandles();renderSignals();
 }
-function setMode(mk){
-  if(mk===S.mk)return;
-  S.mk=mk;save('ks.mk',mk);modeState();renderMode();
-  loadMarket().then(()=>{loadHist();loadYear();loadOhlc();loadSignals()});
-}
-$('m-crypto').addEventListener('click',()=>setMode('crypto'));
-$('m-st').addEventListener('click',()=>setMode('st'));
-// Otevře minci či akcii (z upozornění), v případě potřeby přepne trh.
-async function openItem(id,mk,scroll){
-  if(mk&&mk!==S.mk){setMode(mk);await new Promise(r=>{let n=0;const w=()=>S.coins.length||++n>100?r():setTimeout(w,200);w()})}
+// Otevře minci či akcii (z upozornění); patří-li na druhou stránku, přejde tam.
+function openItem(id,mk,scroll){
+  if(mk&&mk!==S.mk){save((mk==='st'?'ks.st.':'ks.')+'sel',id);location.href=mk==='st'?'akcie.html':'./';return}
   if(!byId(id))return;
   S.sel=id;save(K('sel'),S.sel);renderRows();renderDetail();loadHist();loadYear();loadOhlc();
   if(scroll)$('candles').scrollIntoView();

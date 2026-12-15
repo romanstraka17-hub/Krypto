@@ -7,8 +7,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.resolve(ROOT, process.argv[2] || '_data');
-const HOSTS = ['https://query1.finance.yahoo.com', 'https://query2.finance.yahoo.com'];
-const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+const HOSTS = (process.env.YAHOO_HOSTS || 'https://query1.finance.yahoo.com,https://query2.finance.yahoo.com').split(',');
+const UA = 'Mozilla/5.0'; // s delší hlavičkou prohlížeče Yahoo odpovídá 429
 
 // Řady svíček: klíč → rozsah a interval dotazu na Yahoo.
 const SERIES = { d5: ['5d', '15m'], m1: ['1mo', '60m'], y1: ['1y', '1d'], w2: ['2y', '1wk'] };
