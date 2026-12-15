@@ -764,11 +764,16 @@ $('bk-load').addEventListener('click',()=>{
   $('bk-code').value='';const n=Object.keys(S.pf).length;$('bk-msg').textContent=`Obnoveno: oblíbené (${S.favs.length}) a portfolio (${n} ${n===1?'položka':n>=2&&n<=4?'položky':'položek'}).`;
   renderRows();renderPf();renderOutlook();loadSignals()});
 
-// Zařízení bez uložených oblíbených převezme to, co hlídá server (mince, resp. akcie).
+// Oblíbené z hlídače (watchlist.json): nové zařízení je převezme všechny, jinak se doplní
+// jen ty, které v hlídači nově přibyly. Co v aplikaci odeberete, zpátky nepřidá.
 async function favsFromWatchlist(){
-  if(hadFavs||!location.protocol.startsWith('http'))return;
-  try{const w=await (await fetch('watchlist.json',{cache:'no-store'})).json(),l=ST()?w.stockFavs:w.coins;
-    if(Array.isArray(l)&&l.length){S.favs=l.map(String);save(K('favs'),S.favs);renderRows();renderSignals()}}catch{}
+  if(!location.protocol.startsWith('http'))return;
+  try{const w=await (await fetch('watchlist.json',{cache:'no-store'})).json(),l=(ST()?w.stockFavs:w.coins)||[];
+    if(!Array.isArray(l)||!l.length)return;
+    const list=l.map(String),seen=load(K('wlSeen'),[]);
+    save(K('wlSeen'),list);
+    const add=list.filter(x=>!seen.includes(x)&&!S.favs.includes(x));
+    if(add.length){S.favs=[...S.favs,...add];save(K('favs'),S.favs);renderRows();renderSignals()}}catch{}
 }
 
 renderMode();
