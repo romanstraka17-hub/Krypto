@@ -56,7 +56,9 @@
     "BA",
     "GE",
     "RTX",
-    "SAF.PA"
+    "SAF.PA",
+    "KOG.OL",
+    "LLY"
   ],
   "stockDays": 90,
   "stockFavs": [
@@ -89,6 +91,8 @@
     "BA",
     "GE",
     "RTX",
-    "SAF.PA"
+    "SAF.PA",
+    "KOG.OL",
+    "LLY"
   ]
 }
