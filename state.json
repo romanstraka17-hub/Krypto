@@ -204,8 +204,8 @@
     "since": "2026-12-16T14:57:44.417Z"
   },
   "NOW|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.284Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T20:48:55.042Z"
   },
   "EQIX|stock|90": {
     "verdict": "KOUPIT",
@@ -224,8 +224,8 @@
     "since": "2026-12-16T05:37:28.286Z"
   },
   "DLR|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T05:37:28.287Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T20:48:55.044Z"
   },
   "MTX.DE|stock|90": {
     "verdict": "PRODAT",
