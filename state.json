@@ -28,8 +28,8 @@
     "since": "2026-12-15T14:31:45.618Z"
   },
   "CEZ.PR|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T11:53:37.834Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T23:40:14.507Z"
   },
   "TSLA|stock|90": {
     "verdict": "DRŽET",
@@ -112,8 +112,8 @@
     "since": "2026-12-15T14:55:47.996Z"
   },
   "AIR.PA|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T14:57:44.405Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T23:40:14.521Z"
   },
   "BA.L|stock|90": {
     "verdict": "DRŽET",
@@ -228,8 +228,8 @@
     "since": "2026-12-16T20:48:55.044Z"
   },
   "MTX.DE|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T09:02:29.920Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T23:40:14.536Z"
   },
   "CRWD|stock|90": {
     "verdict": "DRŽET",
