@@ -93,7 +93,7 @@ async function fetchStock(sym) {
 
 (async () => {
   const cfg = readJson('watchlist.json', {});
-  const syms = [...new Set([...(cfg.stocks || []), ...(cfg.stockFavs || [])].map(s => String(s).trim().toUpperCase()).filter(Boolean))].slice(0, 60);
+  const syms = [...new Set([...(cfg.stocks || []), ...(cfg.stockFavs || [])].map(s => String(s).trim().toUpperCase()).filter(Boolean))].slice(0, 150);
   if (!syms.length) { console.log('watchlist.json nemá žádné akcie (pole "stocks")'); return; }
   fs.mkdirSync(path.join(OUT, 's'), { recursive: true });
 

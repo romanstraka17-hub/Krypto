@@ -54,7 +54,7 @@ const num = (v, cur) => new Intl.NumberFormat('cs-CZ', { style: 'currency', curr
   const coins = [...new Set((cfg.coins || []).map(String))].slice(0, 25);
   const state = readJson('state.json', {});
   const firstRun = Object.keys(state).length === 0;
-  const stockFavs = [...new Set((cfg.stockFavs || []).map(s => String(s).toUpperCase()))].slice(0, 30);
+  const stockFavs = [...new Set((cfg.stockFavs || []).map(s => String(s).toUpperCase()))].slice(0, 150);
   const sDays = STF[cfg.stockDays] ? cfg.stockDays : 90;
   if (!coins.length && !stockFavs.length) { console.log('watchlist.json nemá žádné mince ani akcie'); return; }
 
