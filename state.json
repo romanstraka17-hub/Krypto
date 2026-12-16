@@ -12,8 +12,8 @@
     "since": "2026-12-15T17:35:25.112Z"
   },
   "ripple|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T08:01:50.970Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T09:01:23.648Z"
   },
   "polygon-ecosystem-token|czk|30": {
     "verdict": "PRODAT",
@@ -28,8 +28,8 @@
     "since": "2026-12-15T14:31:45.618Z"
   },
   "CEZ.PR|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T23:25:55.576Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T09:02:29.890Z"
   },
   "TSLA|stock|90": {
     "verdict": "DRŽET",
@@ -112,16 +112,16 @@
     "since": "2026-12-15T14:55:47.996Z"
   },
   "AIR.PA|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-15T14:55:47.997Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T09:02:29.906Z"
   },
   "BA.L|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-16T00:41:11.733Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T09:02:29.907Z"
   },
   "RR.L|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-15T15:46:31.342Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T09:02:29.907Z"
   },
   "BA|stock|90": {
     "verdict": "DRŽET",
@@ -228,8 +228,8 @@
     "since": "2026-12-16T05:37:28.287Z"
   },
   "MTX.DE|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.288Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T09:02:29.920Z"
   },
   "CRWD|stock|90": {
     "verdict": "PRODAT",
@@ -240,8 +240,8 @@
     "since": "2026-12-16T05:37:28.289Z"
   },
   "CHG.L|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.289Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T09:02:29.921Z"
   },
   "FII.PA|stock|90": {
     "verdict": "DRŽET",
@@ -252,12 +252,12 @@
     "since": "2026-12-16T05:37:28.291Z"
   },
   "HO.PA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.291Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T09:02:29.923Z"
   },
   "IDR.MC|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.292Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T09:02:29.923Z"
   },
   "GOOGL|stock|90": {
     "verdict": "PRODAT",
