@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0d0f">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="akcie.webmanifest">
 <title>Akciový sledovač</title>
 <meta name="claude:search" content="Stránka pro sledování akcií: seznam akcií z USA, Evropy a pražské burzy, oblíbené, graf, svíčkový graf se signálem koupit/prodat/držet, upozornění na změnu signálu, portfolio a statistický výhled ceny. Data z Yahoo Finance přes hlídač na GitHubu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -756,8 +756,9 @@ function renderMode(){
   $('ttl').textContent=ST()?'Akciový sledovač':'Krypto sledovač';document.title=$('ttl').textContent;
   $('q').placeholder=ST()?'Hledat akcii nebo ticker…':'Hledat minci…';$('q').setAttribute('aria-label',$('q').placeholder);
   $('t-all').textContent=ST()?'Všechny':'Top 100';
-  $('foot').innerHTML=ST()?'Data: <a href="https://finance.yahoo.com" target="_blank" rel="noopener">Yahoo Finance</a> přes hlídač na GitHubu · obnova každých 30 minut, ceny se zpožděním · přepočet měny aktuálním kurzem · oblíbené a portfolio se ukládají jen v tomto prohlížeči'
-    :'Data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · obnova každou minutu · oblíbené a portfolio se ukládají jen v tomto prohlížeči';
+  const VER=' · verze 2026-12-16a';
+  $('foot').innerHTML=(ST()?'Data: <a href="https://finance.yahoo.com" target="_blank" rel="noopener">Yahoo Finance</a> přes hlídač na GitHubu · obnova každých 30 minut, ceny se zpožděním · přepočet měny aktuálním kurzem · oblíbené a portfolio se ukládají jen v tomto prohlížeči'
+    :'Data: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · obnova každou minutu · oblíbené a portfolio se ukládají jen v tomto prohlížeči')+VER;
   renderHead();
   $('rows').innerHTML='<tr><td colspan="8" class="empty">Načítám trh…</td></tr>';
   renderPf();renderDetail();renderCandles();renderSignals();
