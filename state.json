@@ -128,8 +128,8 @@
     "since": "2026-12-15T14:55:47.999Z"
   },
   "GE|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T14:02:21.188Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T15:47:07.976Z"
   },
   "RTX|stock|90": {
     "verdict": "PRODAT",
@@ -156,8 +156,8 @@
     "since": "2026-12-16T05:37:28.277Z"
   },
   "005930.KS|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.278Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T15:47:07.979Z"
   },
   "000660.KS|stock|90": {
     "verdict": "DRŽET",
@@ -184,8 +184,8 @@
     "since": "2026-12-16T05:37:28.281Z"
   },
   "MTZ|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T14:57:44.415Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T15:47:07.982Z"
   },
   "CEG|stock|90": {
     "verdict": "DRŽET",
@@ -216,8 +216,8 @@
     "since": "2026-12-16T05:37:28.285Z"
   },
   "ISRG|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T14:57:44.419Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T15:47:07.985Z"
   },
   "NEE|stock|90": {
     "verdict": "DRŽET",
