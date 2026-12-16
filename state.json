@@ -60,8 +60,8 @@
     "since": "2026-12-15T14:44:14.957Z"
   },
   "9697.T|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:44:14.958Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T00:41:11.726Z"
   },
   "7974.T|stock|90": {
     "verdict": "PRODAT",
@@ -116,8 +116,8 @@
     "since": "2026-12-15T14:55:47.997Z"
   },
   "BA.L|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:55:47.998Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T00:41:11.733Z"
   },
   "RR.L|stock|90": {
     "verdict": "KOUPIT",
