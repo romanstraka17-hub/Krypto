@@ -57,6 +57,8 @@ tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:light-dark(#eef1f
 .pf-total{font-size:32px}
 .pf-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .pf-row button{min-height:36px;padding:0 10px;background:transparent}
+.pf-acts{display:flex;gap:4px}
+.pf-edit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pf-edit input{flex:1 1 140px}.pf-edit small{flex-basis:100%;color:var(--mute)}
 form.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}form.add select{flex:2 1 140px}form.add input{flex:1 1 100px}
 .err{background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:12px}
 .empty{color:var(--mute);padding:12px 0}
@@ -390,7 +392,10 @@ async function loadHist(){
   catch(e){S.hist={err:e.message};drawChart()}
 }
 
+S.pfEdit=null;
 function renderPf(){
+  // Rozepsanou úpravu množství nesmí smazat automatická obnova cen.
+  const ed=$('pf-edit-amt'),edVal=ed?.value,edFocus=ed&&document.activeElement===ed;
   $('pf-coin').innerHTML=S.coins.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.symbol.toUpperCase())})</option>`).join('');
   const rows=Object.entries(S.pf).map(([id,amt])=>({c:byId(id),id,amt})).filter(r=>r.amt>0);
   let tot=0,prev=0;
@@ -398,8 +403,12 @@ function renderPf(){
     const v=c?amt*c.current_price:0;tot+=v;prev+=c?v/(1+(c.price_change_percentage_24h_in_currency||0)/100):0;
     return `<div class="pf-row"><div><b>${esc(c?.name||id)}</b><br><small style="color:var(--mute)">${esc(amt.toLocaleString('cs-CZ'))} ${esc(c?.symbol.toUpperCase()||'')}</small></div>
       <div style="text-align:right">${money(v)}<br><small>${pct(c?.price_change_percentage_24h_in_currency)}</small></div>
-      <button type="button" data-rm="${esc(id)}" aria-label="Odebrat">✕</button></div>`}).join('')
+      <div class="pf-acts"><button type="button" data-ed="${esc(id)}" aria-label="Upravit množství" aria-expanded="${S.pfEdit===id}">✎</button><button type="button" data-rm="${esc(id)}" aria-label="Odebrat">✕</button></div>
+      ${S.pfEdit===id?`<form class="pf-edit" data-pfe="${esc(id)}"><input id="pf-edit-amt" type="text" inputmode="decimal" value="${esc(String(amt).replace('.',','))}" aria-label="Množství ${esc(c?.name||id)}">
+        <button class="pri" type="submit">Uložit</button><button type="button" data-ed-cancel>Zrušit</button>
+        <small>Zadejte nové množství, nebo jen změnu: +5 při dokoupení, −3 při prodeji. 0 položku odebere.</small></form>`:''}</div>`}).join('')
     :`<div class="empty">Přidejte ${ST()?'akcie':'mince'}, které držíte, a uvidíte jejich hodnotu.</div>`;
+  const ne=$('pf-edit-amt');if(ne&&edVal!=null){ne.value=edVal;if(edFocus)ne.focus()}
   $('pf-total').textContent=money(tot);
   $('pf-chg').innerHTML=rows.length&&prev?`${pct((tot/prev-1)*100)} za ${ST()?'den':'24 h'} (${money(tot-prev)})`:'';
 }
@@ -725,7 +734,22 @@ $('rows').addEventListener('click',e=>{
 $('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.range=+b.dataset.r;save(K('range'),S.range);renderDetail();loadHist()}});
 $('pf-form').addEventListener('submit',e=>{e.preventDefault();const id=$('pf-coin').value,a=parseFloat($('pf-amt').value);
   if(!id||!(a>0))return;S.pf[id]=(S.pf[id]||0)+a;save(K('pf'),S.pf);$('pf-amt').value='';renderPf()});
-$('pf-list').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];save(K('pf'),S.pf);renderPf()}});
+$('pf-list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]');if(b){delete S.pf[b.dataset.rm];if(S.pfEdit===b.dataset.rm)S.pfEdit=null;save(K('pf'),S.pf);renderPf();return}
+  const ed=e.target.closest('[data-ed]');
+  if(ed){S.pfEdit=S.pfEdit===ed.dataset.ed?null:ed.dataset.ed;renderPf();const i=$('pf-edit-amt');if(i){i.focus();i.select()}return}
+  if(e.target.closest('[data-ed-cancel]')){S.pfEdit=null;renderPf()}});
+// Úprava množství: celé číslo nastaví nový stav, +x / −x přičte nebo odečte (dokoupení / prodej).
+$('pf-list').addEventListener('submit',e=>{
+  const f=e.target.closest('[data-pfe]');if(!f)return;e.preventDefault();
+  const id=f.dataset.pfe,raw=$('pf-edit-amt').value.trim().replace(/\s/g,'').replace(',','.').replace('−','-');
+  const m=raw.match(/^([+-]?)(\d*\.?\d+)$/);
+  if(!m){$('pf-edit-amt').setCustomValidity('Zadejte číslo, např. 12 nebo +5 nebo -3');$('pf-edit-amt').reportValidity();return}
+  const n=parseFloat(m[2]),cur=S.pf[id]||0,next=m[1]==='+'?cur+n:m[1]==='-'?cur-n:n;
+  if(next>0)S.pf[id]=+next.toFixed(10);else delete S.pf[id];
+  save(K('pf'),S.pf);S.pfEdit=null;renderPf();
+});
+$('pf-list').addEventListener('input',e=>{if(e.target.id==='pf-edit-amt')e.target.setCustomValidity('')});
 
 /* ---------- Texty podle trhu (krypto stránka / stránka akcií) ---------- */
 function renderMode(){
