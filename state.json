@@ -20,8 +20,8 @@
     "since": "2026-12-16T12:59:35.849Z"
   },
   "AAPL|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-15T14:31:45.616Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T18:51:44.622Z"
   },
   "NVDA|stock|90": {
     "verdict": "DRŽET",
@@ -36,8 +36,8 @@
     "since": "2026-12-15T14:44:14.953Z"
   },
   "AMD|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:44:14.954Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T18:51:44.626Z"
   },
   "ANT|stock|90": {
     "verdict": "DRŽET",
@@ -48,8 +48,8 @@
     "since": "2026-12-15T14:44:14.955Z"
   },
   "TTWO|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T14:57:44.392Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T18:51:44.629Z"
   },
   "CRSR|stock|90": {
     "verdict": "DRŽET",
