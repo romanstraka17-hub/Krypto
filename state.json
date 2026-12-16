@@ -4,8 +4,8 @@
     "since": "2026-12-15T13:43:12.865Z"
   },
   "ethereum|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T11:58:27.270Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-16T12:58:26.279Z"
   },
   "solana|czk|30": {
     "verdict": "DRŽET",
@@ -16,8 +16,8 @@
     "since": "2026-12-16T09:01:23.648Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-16T08:02:54.235Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-16T12:59:35.849Z"
   },
   "AAPL|stock|90": {
     "verdict": "PRODAT",
@@ -264,8 +264,8 @@
     "since": "2026-12-16T05:37:28.292Z"
   },
   "ASML.AS|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T10:57:06.316Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-16T12:59:38.889Z"
   },
   "AMZN|stock|90": {
     "verdict": "KOUPIT",
