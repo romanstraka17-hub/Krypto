@@ -60,12 +60,12 @@
     "since": "2026-12-18T08:58:40.303Z"
   },
   "9697.T|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T01:59:38.139Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T15:44:07.910Z"
   },
   "7974.T|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T01:05:24.125Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T15:44:07.911Z"
   },
   "SPCX|stock|90": {
     "verdict": "DRŽET",
@@ -116,8 +116,8 @@
     "since": "2026-12-18T08:58:40.312Z"
   },
   "BA.L|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T08:58:40.313Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T15:44:07.918Z"
   },
   "RR.L|stock|90": {
     "verdict": "DRŽET",
@@ -168,8 +168,8 @@
     "since": "2026-12-16T05:37:28.278Z"
   },
   "BAB.L|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T08:58:40.320Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T15:44:07.924Z"
   },
   "MU|stock|90": {
     "verdict": "DRŽET",
@@ -260,8 +260,8 @@
     "since": "2026-12-18T12:59:05.187Z"
   },
   "GOOGL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T14:02:21.210Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T15:44:07.935Z"
   },
   "ASML.AS|stock|90": {
     "verdict": "DRŽET",
