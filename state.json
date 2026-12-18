@@ -76,8 +76,8 @@
     "since": "2026-12-15T15:46:31.332Z"
   },
   "PYPL|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T01:05:24.127Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T07:03:02.779Z"
   },
   "VUAA.DE|stock|90": {
     "verdict": "DRŽET",
@@ -204,8 +204,8 @@
     "since": "2026-12-17T02:53:35.931Z"
   },
   "NOW|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T01:05:24.145Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T07:03:02.794Z"
   },
   "EQIX|stock|90": {
     "verdict": "DRŽET",
