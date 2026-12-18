@@ -20,8 +20,8 @@
     "since": "2026-12-18T00:10:19.518Z"
   },
   "AAPL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T15:46:12.604Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T01:05:24.116Z"
   },
   "NVDA|stock|90": {
     "verdict": "DRŽET",
@@ -36,8 +36,8 @@
     "since": "2026-12-15T14:44:14.953Z"
   },
   "AMD|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T14:55:46.146Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T01:05:24.119Z"
   },
   "ANT|stock|90": {
     "verdict": "DRŽET",
@@ -64,8 +64,8 @@
     "since": "2026-12-17T05:50:26.470Z"
   },
   "7974.T|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-15T21:50:44.577Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T01:05:24.125Z"
   },
   "SPCX|stock|90": {
     "verdict": "DRŽET",
@@ -76,8 +76,8 @@
     "since": "2026-12-15T15:46:31.332Z"
   },
   "PYPL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T14:55:46.156Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T01:05:24.127Z"
   },
   "VUAA.DE|stock|90": {
     "verdict": "DRŽET",
@@ -108,8 +108,8 @@
     "since": "2026-12-16T14:02:21.183Z"
   },
   "MCO|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T14:55:46.162Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T01:05:24.133Z"
   },
   "AIR.PA|stock|90": {
     "verdict": "PRODAT",
@@ -128,12 +128,12 @@
     "since": "2026-12-15T14:55:47.999Z"
   },
   "GE|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T14:55:46.166Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T01:05:24.136Z"
   },
   "RTX|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T14:55:46.167Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T01:05:24.136Z"
   },
   "SAF.PA|stock|90": {
     "verdict": "DRŽET",
@@ -204,12 +204,12 @@
     "since": "2026-12-17T02:53:35.931Z"
   },
   "NOW|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T15:46:12.624Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T01:05:24.145Z"
   },
   "EQIX|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T20:46:58.934Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T01:05:24.145Z"
   },
   "RKLB|stock|90": {
     "verdict": "DRŽET",
@@ -268,7 +268,7 @@
     "since": "2026-12-16T14:02:21.211Z"
   },
   "AMZN|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-17T14:55:46.185Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T01:05:24.151Z"
   }
 }
