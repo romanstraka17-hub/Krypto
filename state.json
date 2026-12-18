@@ -136,8 +136,8 @@
     "since": "2026-12-18T02:53:59.470Z"
   },
   "SAF.PA|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T08:58:40.316Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-18T14:00:39.162Z"
   },
   "KOG.OL|stock|90": {
     "verdict": "DRŽET",
@@ -248,8 +248,8 @@
     "since": "2026-12-16T05:37:28.290Z"
   },
   "EXENS.PA|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T12:59:05.187Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T14:00:39.171Z"
   },
   "HO.PA|stock|90": {
     "verdict": "DRŽET",
