@@ -1,23 +1,23 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T12:57:19.140Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T16:43:58.659Z"
   },
   "ethereum|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-18T04:54:22.238Z"
   },
   "solana|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T12:57:25.453Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T16:44:05.540Z"
   },
   "ripple|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T00:09:12.439Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T16:44:08.762Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-18T12:59:02.149Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T16:44:11.941Z"
   },
   "AAPL|stock|90": {
     "verdict": "DRŽET",
@@ -256,12 +256,12 @@
     "since": "2026-12-18T08:58:40.331Z"
   },
   "IDR.MC|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T12:59:05.187Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-18T16:44:14.984Z"
   },
   "GOOGL|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T15:44:07.935Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-18T16:44:14.985Z"
   },
   "ASML.AS|stock|90": {
     "verdict": "DRŽET",
