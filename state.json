@@ -4,8 +4,8 @@
     "since": "2026-12-20T04:45:58.357Z"
   },
   "ethereum|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-20T00:58:43.400Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-20T12:07:22.900Z"
   },
   "solana|czk|30": {
     "verdict": "DRŽET",
@@ -16,8 +16,8 @@
     "since": "2026-12-19T16:42:41.852Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T16:44:11.941Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-20T12:09:02.631Z"
   },
   "AAPL|stock|90": {
     "verdict": "DRŽET",
