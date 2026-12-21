@@ -4,16 +4,16 @@
     "since": "2026-12-20T21:00:24.604Z"
   },
   "ethereum|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-20T21:00:31.243Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T01:33:22.543Z"
   },
   "solana|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-18T16:44:05.540Z"
   },
   "ripple|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-20T21:00:42.913Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T01:34:29.132Z"
   },
   "polygon-ecosystem-token|czk|30": {
     "verdict": "DRŽET",
@@ -60,12 +60,12 @@
     "since": "2026-12-18T08:58:40.303Z"
   },
   "9697.T|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-18T22:41:57.542Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T01:34:35.292Z"
   },
   "7974.T|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T22:41:57.543Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T01:34:35.293Z"
   },
   "SPCX|stock|90": {
     "verdict": "DRŽET",
