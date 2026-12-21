@@ -1,23 +1,23 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-21T05:02:34.102Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T13:02:29.435Z"
   },
   "ethereum|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-21T01:33:22.543Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T13:02:32.557Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T16:44:05.540Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T13:02:35.734Z"
   },
   "ripple|czk|30": {
     "verdict": "PRODAT",
     "since": "2026-12-21T08:43:37.965Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-20T17:02:56.367Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T13:03:42.104Z"
   },
   "AAPL|stock|90": {
     "verdict": "DRŽET",
@@ -116,8 +116,8 @@
     "since": "2026-12-21T08:44:44.161Z"
   },
   "BA.L|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T15:44:07.918Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T13:03:45.124Z"
   },
   "RR.L|stock|90": {
     "verdict": "KOUPIT",
