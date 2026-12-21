@@ -32,8 +32,8 @@
     "since": "2026-12-17T08:58:20.831Z"
   },
   "TSLA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:44:14.953Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T15:00:45.635Z"
   },
   "AMD|stock|90": {
     "verdict": "DRŽET",
@@ -72,8 +72,8 @@
     "since": "2026-12-15T14:47:26.726Z"
   },
   "LMT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-19T02:49:51.931Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T15:00:45.644Z"
   },
   "PYPL|stock|90": {
     "verdict": "DRŽET",
@@ -128,8 +128,8 @@
     "since": "2026-12-15T14:55:47.999Z"
   },
   "GE|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T02:53:59.469Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T15:00:45.657Z"
   },
   "RTX|stock|90": {
     "verdict": "DRŽET",
@@ -148,8 +148,8 @@
     "since": "2026-12-16T05:37:28.276Z"
   },
   "MSFT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T16:47:54.373Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T15:00:45.661Z"
   },
   "PLTR|stock|90": {
     "verdict": "DRŽET",
@@ -172,8 +172,8 @@
     "since": "2026-12-19T08:45:18.625Z"
   },
   "MU|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.280Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T15:00:45.664Z"
   },
   "AVGO|stock|90": {
     "verdict": "DRŽET",
@@ -196,16 +196,16 @@
     "since": "2026-12-16T05:37:28.283Z"
   },
   "VRT|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-19T02:49:51.947Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T15:00:45.668Z"
   },
   "CAT|stock|90": {
     "verdict": "DRŽET",
     "since": "2026-12-17T02:53:35.931Z"
   },
   "NOW|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T07:03:02.794Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-21T15:00:45.669Z"
   },
   "EQIX|stock|90": {
     "verdict": "DRŽET",
@@ -232,8 +232,8 @@
     "since": "2026-12-18T08:58:40.327Z"
   },
   "CRWD|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-19T02:49:51.950Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T15:00:45.673Z"
   },
   "EXA.PA|stock|90": {
     "verdict": "DRŽET",
@@ -248,8 +248,8 @@
     "since": "2026-12-16T05:37:28.290Z"
   },
   "EXENS.PA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-21T14:08:34.563Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T15:00:45.675Z"
   },
   "HO.PA|stock|90": {
     "verdict": "DRŽET",
