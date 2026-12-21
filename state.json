@@ -64,8 +64,8 @@
     "since": "2026-12-21T07:28:26.800Z"
   },
   "7974.T|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-21T01:34:35.293Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T15:56:20.861Z"
   },
   "SPCX|stock|90": {
     "verdict": "DRŽET",
@@ -204,8 +204,8 @@
     "since": "2026-12-17T02:53:35.931Z"
   },
   "NOW|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-21T15:00:45.669Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T15:56:20.880Z"
   },
   "EQIX|stock|90": {
     "verdict": "DRŽET",
