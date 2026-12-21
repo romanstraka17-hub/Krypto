@@ -72,8 +72,8 @@
     "since": "2026-12-15T14:47:26.726Z"
   },
   "LMT|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-21T15:00:45.644Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-21T16:54:31.953Z"
   },
   "PYPL|stock|90": {
     "verdict": "DRŽET",
@@ -164,8 +164,8 @@
     "since": "2026-12-16T05:37:28.278Z"
   },
   "ADYEN.AS|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T05:37:28.278Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-21T16:54:31.972Z"
   },
   "BAB.L|stock|90": {
     "verdict": "DRŽET",
