@@ -4,20 +4,20 @@
     "since": "2026-12-22T01:02:55.640Z"
   },
   "ethereum|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-22T01:02:58.846Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-22T08:15:25.742Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-22T01:03:02.777Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-22T08:15:28.942Z"
   },
   "ripple|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-22T01:03:05.939Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-22T08:15:32.131Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-21T13:03:42.104Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-22T08:16:35.370Z"
   },
   "AAPL|stock|90": {
     "verdict": "DRŽET",
