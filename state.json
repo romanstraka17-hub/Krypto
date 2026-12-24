@@ -120,8 +120,8 @@
     "since": "2026-12-24T08:17:58.372Z"
   },
   "RR.L|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-23T15:55:34.234Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-24T09:29:33.804Z"
   },
   "BA|stock|90": {
     "verdict": "DRŽET",
@@ -264,8 +264,8 @@
     "since": "2026-12-18T16:44:14.985Z"
   },
   "ASML.AS|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-16T14:02:21.211Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T09:29:33.817Z"
   },
   "AMZN|stock|90": {
     "verdict": "DRŽET",
