@@ -1,7 +1,7 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-23T08:15:32.396Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T16:53:26.414Z"
   },
   "ethereum|czk|30": {
     "verdict": "DRŽET",
@@ -12,8 +12,8 @@
     "since": "2026-12-24T04:58:54.349Z"
   },
   "ripple|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-24T08:16:52.123Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T16:53:35.733Z"
   },
   "polygon-ecosystem-token|czk|30": {
     "verdict": "DRŽET",
@@ -200,8 +200,8 @@
     "since": "2026-12-24T14:57:19.973Z"
   },
   "CAT|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-24T15:54:57.315Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-24T16:54:42.012Z"
   },
   "NOW|stock|90": {
     "verdict": "DRŽET",
