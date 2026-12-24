@@ -20,8 +20,8 @@
     "since": "2026-12-22T08:16:35.370Z"
   },
   "AAPL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-18T02:53:59.449Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T15:54:57.294Z"
   },
   "NVDA|stock|90": {
     "verdict": "DRŽET",
@@ -36,8 +36,8 @@
     "since": "2026-12-23T15:00:32.604Z"
   },
   "AMD|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-24T14:57:19.946Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-24T15:54:57.297Z"
   },
   "ANT|stock|90": {
     "verdict": "DRŽET",
@@ -64,16 +64,16 @@
     "since": "2026-12-23T21:45:07.877Z"
   },
   "7974.T|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-24T01:03:10.951Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T15:54:57.301Z"
   },
   "SPCX|stock|90": {
     "verdict": "KOUPIT",
     "since": "2026-12-24T07:08:23.896Z"
   },
   "LMT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-21T21:47:41.095Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T15:54:57.302Z"
   },
   "PYPL|stock|90": {
     "verdict": "KOUPIT",
@@ -100,8 +100,8 @@
     "since": "2026-12-24T02:58:11.630Z"
   },
   "KO|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-15T14:55:47.995Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T15:54:57.307Z"
   },
   "CVX|stock|90": {
     "verdict": "KOUPIT",
@@ -200,8 +200,8 @@
     "since": "2026-12-24T14:57:19.973Z"
   },
   "CAT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-17T02:53:35.931Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-24T15:54:57.315Z"
   },
   "NOW|stock|90": {
     "verdict": "DRŽET",
