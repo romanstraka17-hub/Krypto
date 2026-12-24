@@ -40,8 +40,8 @@
     "since": "2026-12-24T15:54:57.297Z"
   },
   "ANT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-24T07:08:23.888Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-24T18:53:06.792Z"
   },
   "SONY|stock|90": {
     "verdict": "KOUPIT",
@@ -192,8 +192,8 @@
     "since": "2026-12-24T07:08:23.918Z"
   },
   "MELI|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-23T21:45:07.890Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-24T18:53:06.818Z"
   },
   "VRT|stock|90": {
     "verdict": "DRŽET",
