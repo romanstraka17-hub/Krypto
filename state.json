@@ -4,12 +4,12 @@
     "since": "2026-12-28T13:02:25.483Z"
   },
   "ethereum|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T08:49:05.916Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T16:29:49.804Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-27T04:55:12.580Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-28T16:29:52.975Z"
   },
   "ripple|czk|30": {
     "verdict": "DRŽET",
@@ -56,8 +56,8 @@
     "since": "2026-12-28T15:27:00.957Z"
   },
   "0700.HK|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T01:21:02.706Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T16:31:02.451Z"
   },
   "9697.T|stock|90": {
     "verdict": "DRŽET",
