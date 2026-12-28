@@ -1,7 +1,7 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T08:49:02.792Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T13:02:25.483Z"
   },
   "ethereum|czk|30": {
     "verdict": "PRODAT",
@@ -12,8 +12,8 @@
     "since": "2026-12-27T04:55:12.580Z"
   },
   "ripple|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T00:09:47.501Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T13:02:34.806Z"
   },
   "polygon-ecosystem-token|czk|30": {
     "verdict": "DRŽET",
