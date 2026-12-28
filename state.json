@@ -8,16 +8,16 @@
     "since": "2026-12-28T16:29:49.804Z"
   },
   "solana|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-28T16:29:52.975Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T20:17:58.389Z"
   },
   "ripple|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-28T13:02:34.806Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-28T08:50:15.481Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-28T20:18:04.766Z"
   },
   "AAPL|stock|90": {
     "verdict": "KOUPIT",
