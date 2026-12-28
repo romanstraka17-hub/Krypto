@@ -236,16 +236,16 @@
     "since": "2026-12-24T07:08:23.926Z"
   },
   "EXA.PA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-28T08:50:18.523Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-28T10:05:34.554Z"
   },
   "CHG.L|stock|90": {
     "verdict": "DRŽET",
     "since": "2026-12-19T08:45:18.637Z"
   },
   "FII.PA|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-28T08:50:18.525Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-28T10:05:34.556Z"
   },
   "EXENS.PA|stock|90": {
     "verdict": "DRŽET",
