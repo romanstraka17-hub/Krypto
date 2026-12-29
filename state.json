@@ -8,16 +8,16 @@
     "since": "2026-12-29T05:03:56.045Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-29T05:03:59.203Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-29T20:50:27.754Z"
   },
   "ripple|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-29T09:01:42.396Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T20:51:01.070Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-29T09:01:45.523Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T20:51:04.220Z"
   },
   "AAPL|stock|90": {
     "verdict": "KOUPIT",
@@ -188,8 +188,8 @@
     "since": "2026-12-17T02:53:35.930Z"
   },
   "CEG|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T14:57:02.452Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T20:51:07.242Z"
   },
   "MELI|stock|90": {
     "verdict": "PRODAT",
