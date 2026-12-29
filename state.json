@@ -40,8 +40,8 @@
     "since": "2026-12-24T15:54:57.297Z"
   },
   "ANT|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-29T14:57:02.428Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-29T17:50:16.796Z"
   },
   "SONY|stock|90": {
     "verdict": "KOUPIT",
@@ -76,8 +76,8 @@
     "since": "2026-12-28T15:27:00.961Z"
   },
   "PYPL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-29T15:55:13.701Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-29T17:50:16.804Z"
   },
   "VUAA.DE|stock|90": {
     "verdict": "DRŽET",
@@ -124,8 +124,8 @@
     "since": "2026-12-25T09:24:13.219Z"
   },
   "BA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-29T15:55:13.707Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-29T17:50:16.811Z"
   },
   "GE|stock|90": {
     "verdict": "DRŽET",
