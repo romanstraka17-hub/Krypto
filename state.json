@@ -1,15 +1,15 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T00:25:08.195Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T05:03:52.908Z"
   },
   "ethereum|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T00:25:11.674Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T05:03:56.045Z"
   },
   "solana|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T00:25:14.763Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T05:03:59.203Z"
   },
   "ripple|czk|30": {
     "verdict": "DRŽET",
