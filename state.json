@@ -1,7 +1,7 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-29T09:00:32.287Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T12:59:38.104Z"
   },
   "ethereum|czk|30": {
     "verdict": "DRŽET",
@@ -136,8 +136,8 @@
     "since": "2026-12-25T02:58:32.698Z"
   },
   "SAF.PA|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-24T08:17:58.376Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-29T13:00:54.035Z"
   },
   "KOG.OL|stock|90": {
     "verdict": "KOUPIT",
@@ -236,8 +236,8 @@
     "since": "2026-12-28T21:18:53.450Z"
   },
   "EXA.PA|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T11:53:24.725Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T13:00:54.046Z"
   },
   "CHG.L|stock|90": {
     "verdict": "DRŽET",
