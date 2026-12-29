@@ -1,23 +1,23 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-28T13:02:25.483Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-29T00:25:08.195Z"
   },
   "ethereum|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-28T16:29:49.804Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-29T00:25:11.674Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-28T20:17:58.389Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-29T00:25:14.763Z"
   },
   "ripple|czk|30": {
     "verdict": "DRŽET",
     "since": "2026-12-28T13:02:34.806Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T20:18:04.766Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T00:26:21.048Z"
   },
   "AAPL|stock|90": {
     "verdict": "KOUPIT",
@@ -160,8 +160,8 @@
     "since": "2026-12-24T07:08:23.914Z"
   },
   "000660.KS|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-28T22:21:36.237Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-29T00:26:24.081Z"
   },
   "ADYEN.AS|stock|90": {
     "verdict": "DRŽET",
