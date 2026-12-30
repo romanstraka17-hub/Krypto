@@ -20,8 +20,8 @@
     "since": "2026-12-30T12:20:39.209Z"
   },
   "AAPL|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-25T02:58:32.681Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-30T14:58:10.670Z"
   },
   "NVDA|stock|90": {
     "verdict": "DRŽET",
@@ -76,8 +76,8 @@
     "since": "2026-12-28T15:27:00.961Z"
   },
   "PYPL|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T21:47:50.049Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-30T14:58:10.683Z"
   },
   "VUAA.DE|stock|90": {
     "verdict": "DRŽET",
@@ -96,12 +96,12 @@
     "since": "2026-12-15T14:55:47.994Z"
   },
   "BAC|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T02:57:21.791Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-30T14:58:10.686Z"
   },
   "KO|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-29T16:56:00.105Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-30T14:58:10.686Z"
   },
   "CVX|stock|90": {
     "verdict": "KOUPIT",
@@ -132,8 +132,8 @@
     "since": "2026-12-25T02:58:32.698Z"
   },
   "RTX|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-25T02:58:32.698Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-30T14:58:10.692Z"
   },
   "SAF.PA|stock|90": {
     "verdict": "DRŽET",
@@ -172,8 +172,8 @@
     "since": "2026-12-19T08:45:18.625Z"
   },
   "MU|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-24T02:58:11.638Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-30T14:58:10.697Z"
   },
   "AVGO|stock|90": {
     "verdict": "DRŽET",
@@ -192,8 +192,8 @@
     "since": "2026-12-30T02:57:21.803Z"
   },
   "MELI|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-30T02:57:21.803Z"
+    "verdict": "PRODAT",
+    "since": "2026-12-30T14:58:10.700Z"
   },
   "VRT|stock|90": {
     "verdict": "DRŽET",
