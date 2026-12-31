@@ -20,8 +20,8 @@
     "since": "2026-12-30T20:49:05.615Z"
   },
   "AAPL|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-30T14:58:10.670Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-31T02:04:27.210Z"
   },
   "NVDA|stock|90": {
     "verdict": "DRŽET",
@@ -36,8 +36,8 @@
     "since": "2026-12-23T15:00:32.604Z"
   },
   "AMD|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T16:53:21.735Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-31T02:04:27.212Z"
   },
   "ANT|stock|90": {
     "verdict": "DRŽET",
@@ -76,8 +76,8 @@
     "since": "2026-12-28T15:27:00.961Z"
   },
   "PYPL|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T15:55:55.026Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-31T02:04:27.218Z"
   },
   "VUAA.DE|stock|90": {
     "verdict": "DRŽET",
@@ -100,8 +100,8 @@
     "since": "2026-12-30T15:55:55.029Z"
   },
   "KO|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T15:55:55.030Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-31T02:04:27.222Z"
   },
   "CVX|stock|90": {
     "verdict": "KOUPIT",
@@ -132,8 +132,8 @@
     "since": "2026-12-25T02:58:32.698Z"
   },
   "RTX|stock|90": {
-    "verdict": "KOUPIT",
-    "since": "2026-12-30T21:47:17.117Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-31T02:04:27.226Z"
   },
   "SAF.PA|stock|90": {
     "verdict": "DRŽET",
@@ -172,8 +172,8 @@
     "since": "2026-12-19T08:45:18.625Z"
   },
   "MU|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T14:58:10.697Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-31T02:04:27.228Z"
   },
   "AVGO|stock|90": {
     "verdict": "DRŽET",
@@ -188,12 +188,12 @@
     "since": "2026-12-17T02:53:35.930Z"
   },
   "CEG|stock|90": {
-    "verdict": "DRŽET",
-    "since": "2026-12-30T15:55:55.041Z"
+    "verdict": "KOUPIT",
+    "since": "2026-12-31T02:04:27.230Z"
   },
   "MELI|stock|90": {
-    "verdict": "PRODAT",
-    "since": "2026-12-30T14:58:10.700Z"
+    "verdict": "DRŽET",
+    "since": "2026-12-31T02:04:27.230Z"
   },
   "VRT|stock|90": {
     "verdict": "DRŽET",
