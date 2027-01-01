@@ -1,7 +1,7 @@
 {
   "bitcoin|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-31T05:00:31.796Z"
+    "verdict": "PRODAT",
+    "since": "2027-01-01T16:50:53.376Z"
   },
   "ethereum|czk|30": {
     "verdict": "KOUPIT",
@@ -16,8 +16,8 @@
     "since": "2026-12-31T20:45:22.034Z"
   },
   "polygon-ecosystem-token|czk|30": {
-    "verdict": "PRODAT",
-    "since": "2027-01-01T04:38:41.092Z"
+    "verdict": "DRŽET",
+    "since": "2027-01-01T16:51:05.781Z"
   },
   "AAPL|stock|90": {
     "verdict": "DRŽET",
