@@ -4,16 +4,16 @@
     "since": "2027-01-01T16:50:53.376Z"
   },
   "ethereum|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2027-01-01T20:44:25.457Z"
+    "verdict": "PRODAT",
+    "since": "2027-01-02T01:00:30.085Z"
   },
   "solana|czk|30": {
-    "verdict": "DRŽET",
-    "since": "2026-12-30T12:19:32.698Z"
+    "verdict": "PRODAT",
+    "since": "2027-01-02T01:00:34.985Z"
   },
   "ripple|czk|30": {
-    "verdict": "KOUPIT",
-    "since": "2027-01-01T20:44:31.775Z"
+    "verdict": "DRŽET",
+    "since": "2027-01-02T01:00:38.379Z"
   },
   "polygon-ecosystem-token|czk|30": {
     "verdict": "DRŽET",
